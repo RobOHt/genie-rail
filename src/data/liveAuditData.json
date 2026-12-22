@@ -1,0 +1,4684 @@
+{
+  "audited_at": "2026-12-22T02:35:00Z",
+  "upstream_commits": {
+    "stacksyncdata/stacksync-workflows-cdk": "65b6621",
+    "stacksyncdata/workflows-cdk": "180cf7c",
+    "stacksyncdata/workflows-app-connector-template": "0d8ea9f",
+    "stacksyncdata/skills": "a8ee793"
+  },
+  "openapi_summary": {
+    "platform_spec_bytes": 921577,
+    "genies_spec_bytes": 25981,
+    "platform_ops": 128,
+    "genies_ops": 3,
+    "total_ops": 131
+  },
+  "operations": [
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces",
+      "operation_id": "list_workspaces",
+      "tags": [
+        "Workspaces"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": null
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}",
+      "operation_id": "get_workspace",
+      "tags": [
+        "Workspaces"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": null
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/members",
+      "operation_id": "list_workspace_members",
+      "tags": [
+        "Workspaces"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": null
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/regions",
+      "operation_id": "list_regions",
+      "tags": [
+        "Regions"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": null
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/folders/tree",
+      "operation_id": "get_folder_tree",
+      "tags": [
+        "Folders"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/folders/{folder_id}",
+      "operation_id": "get_folder",
+      "tags": [
+        "Folders"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/folders/{folder_id}",
+      "operation_id": "update_folder",
+      "tags": [
+        "Folders"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/folders/{folder_id}",
+      "operation_id": "delete_folder",
+      "tags": [
+        "Folders"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/folders/root/resources",
+      "operation_id": "list_root_folder_resources",
+      "tags": [
+        "Folders"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/folders/root/resources",
+      "operation_id": "move_resources_to_root_folder",
+      "tags": [
+        "Folders"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/folders/{folder_id}/resources",
+      "operation_id": "list_folder_resources",
+      "tags": [
+        "Folders"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/folders/{folder_id}/resources",
+      "operation_id": "move_resources_to_folder",
+      "tags": [
+        "Folders"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/folders",
+      "operation_id": "create_folder",
+      "tags": [
+        "Folders"
+      ],
+      "responses": [
+        "201",
+        "204",
+        "400",
+        "403",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/connections",
+      "operation_id": "list_connections",
+      "tags": [
+        "Connections"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the connection: besg or usnv",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/connections",
+      "operation_id": "create_connection",
+      "tags": [
+        "Connections"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region the connection is stored in",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/connections/{connection_id}",
+      "operation_id": "get_connection",
+      "tags": [
+        "Connections"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the connection: besg or usnv",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/connections/{connection_id}",
+      "operation_id": "delete_connection",
+      "tags": [
+        "Connections"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the connection: besg or usnv",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/connections/{connection_id}/update",
+      "operation_id": "update_connection",
+      "tags": [
+        "Connections"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the connection: besg or usnv",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/workflows/modules/apps",
+      "operation_id": "list_connector_apps",
+      "tags": [
+        "Connectors"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region whose catalog to read: besg or usnv",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/workflows/modules/apps/{app_type}",
+      "operation_id": "get_connector_app",
+      "tags": [
+        "Connectors"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region whose catalog to read: besg or usnv",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/workflows/modules/forms",
+      "operation_id": "get_connector_module_form",
+      "tags": [
+        "Connectors"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region whose catalog to read: besg or usnv",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/workflows/modules/runs",
+      "operation_id": "run_connector_module",
+      "tags": [
+        "Connectors"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region whose catalog to read: besg or usnv",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/queues",
+      "operation_id": "list_queues",
+      "tags": [
+        "Queues"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the resources: besg (Europe) or usnv (United States), as GET /v1/regions lists them.",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/queues",
+      "operation_id": "create_queue",
+      "tags": [
+        "Queues"
+      ],
+      "responses": [
+        "201",
+        "204",
+        "400",
+        "403",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/queues/{workflows_app_queue_id}",
+      "operation_id": "get_queue",
+      "tags": [
+        "Queues"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/queues/{workflows_app_queue_id}",
+      "operation_id": "update_queue",
+      "tags": [
+        "Queues"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/queues/{workflows_app_queue_id}",
+      "operation_id": "delete_queue",
+      "tags": [
+        "Queues"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/queues/{workflows_app_queue_id}/flush",
+      "operation_id": "flush_queue",
+      "tags": [
+        "Queues"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/queues/{workflows_app_queue_id}/records",
+      "operation_id": "list_queue_records",
+      "tags": [
+        "Queues"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the resources: besg (Europe) or usnv (United States), as GET /v1/regions lists them.",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/queues/{workflows_app_queue_id}/records",
+      "operation_id": "clear_queue_records",
+      "tags": [
+        "Queues"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/variables",
+      "operation_id": "list_variables",
+      "tags": [
+        "Variables"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the resources: besg (Europe) or usnv (United States), as GET /v1/regions lists them.",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/variables",
+      "operation_id": "create_variable",
+      "tags": [
+        "Variables"
+      ],
+      "responses": [
+        "201",
+        "204",
+        "400",
+        "403",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/variables/{workflows_variable_id}",
+      "operation_id": "get_variable",
+      "tags": [
+        "Variables"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/variables/{workflows_variable_id}",
+      "operation_id": "update_variable",
+      "tags": [
+        "Variables"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/variables/{workflows_variable_id}",
+      "operation_id": "delete_variable",
+      "tags": [
+        "Variables"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/api-proxy",
+      "operation_id": "list_api_proxies",
+      "tags": [
+        "API proxies"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/api-proxy",
+      "operation_id": "create_api_proxy",
+      "tags": [
+        "API proxies"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/api-proxy/{api_proxy_id}",
+      "operation_id": "get_api_proxy",
+      "tags": [
+        "API proxies"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/api-proxy/{api_proxy_id}",
+      "operation_id": "update_api_proxy",
+      "tags": [
+        "API proxies"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/api-proxy/{api_proxy_id}",
+      "operation_id": "delete_api_proxy",
+      "tags": [
+        "API proxies"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/genies",
+      "operation_id": "list_genies",
+      "tags": [
+        "Genies"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region to list: besg or usnv",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/genies",
+      "operation_id": "create_genie",
+      "tags": [
+        "Genies"
+      ],
+      "responses": [
+        "201",
+        "204",
+        "400",
+        "403",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/genies/{genie_id}",
+      "operation_id": "get_genie",
+      "tags": [
+        "Genies"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/genies/{genie_id}",
+      "operation_id": "update_genie",
+      "tags": [
+        "Genies"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/genies/{genie_id}",
+      "operation_id": "delete_genie",
+      "tags": [
+        "Genies"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/genies/{genie_id}/access-grants",
+      "operation_id": "set_genie_access_grant",
+      "tags": [
+        "Genie access grants"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/genies/{genie_id}/access-grants",
+      "operation_id": "list_genie_access_grants",
+      "tags": [
+        "Genie access grants"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/genies/{genie_id}/tasks",
+      "operation_id": "list_genie_tasks",
+      "tags": [
+        "Genie tasks"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/genies/{genie_id}/tasks",
+      "operation_id": "create_genie_task",
+      "tags": [
+        "Genie tasks"
+      ],
+      "responses": [
+        "201",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/genies/{genie_id}/tasks/{scheduled_task_id}",
+      "operation_id": "get_genie_task",
+      "tags": [
+        "Genie tasks"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/genies/{genie_id}/tasks/{scheduled_task_id}",
+      "operation_id": "update_genie_task",
+      "tags": [
+        "Genie tasks"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/genies/{genie_id}/tasks/{scheduled_task_id}",
+      "operation_id": "delete_genie_task",
+      "tags": [
+        "Genie tasks"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/genies/conversations",
+      "operation_id": "list_genie_conversations",
+      "tags": [
+        "Genie conversations"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the resources: besg (Europe) or usnv (United States), as GET /v1/regions lists them.",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/genies/conversations/{genie_conversation_id}",
+      "operation_id": "get_genie_conversation",
+      "tags": [
+        "Genie conversations"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/genies/conversations/{genie_conversation_id}/tool-executions/{execution_log_id}",
+      "operation_id": "get_genie_tool_execution",
+      "tags": [
+        "Genie conversations"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/genies/conversations/{genie_conversation_id}/browser-sessions/{session_id}",
+      "operation_id": "get_genie_browser_session",
+      "tags": [
+        "Genie conversations"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the genie: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/genies/{genie_id}/logs",
+      "operation_id": "list_genie_logs",
+      "tags": [
+        "Genies"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the resources: besg (Europe) or usnv (United States), as GET /v1/regions lists them.",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/knowledge-bases",
+      "operation_id": "list_knowledge_bases",
+      "tags": [
+        "Knowledge bases"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region whose knowledge bases are listed: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/knowledge-bases",
+      "operation_id": "create_knowledge_base",
+      "tags": [
+        "Knowledge bases"
+      ],
+      "responses": [
+        "201",
+        "204",
+        "400",
+        "403",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/knowledge-bases/{knowledge_base_id}",
+      "operation_id": "get_knowledge_base",
+      "tags": [
+        "Knowledge bases"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/knowledge-bases/{knowledge_base_id}",
+      "operation_id": "update_knowledge_base",
+      "tags": [
+        "Knowledge bases"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/knowledge-bases/{knowledge_base_id}",
+      "operation_id": "delete_knowledge_base",
+      "tags": [
+        "Knowledge bases"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/knowledge-bases/{knowledge_base_id}/documents",
+      "operation_id": "list_knowledge_base_documents",
+      "tags": [
+        "Knowledge base documents"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the knowledge base: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/knowledge-bases/{knowledge_base_id}/documents",
+      "operation_id": "add_knowledge_base_document",
+      "tags": [
+        "Knowledge base documents"
+      ],
+      "responses": [
+        "201",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/knowledge-bases/{knowledge_base_id}/documents/{knowledge_base_document_id}",
+      "operation_id": "get_knowledge_base_document",
+      "tags": [
+        "Knowledge base documents"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/knowledge-bases/{knowledge_base_id}/documents/{knowledge_base_document_id}",
+      "operation_id": "remove_knowledge_base_document",
+      "tags": [
+        "Knowledge base documents"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/files",
+      "operation_id": "list_files",
+      "tags": [
+        "Files"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region whose files are listed: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/files/{file_id}",
+      "operation_id": "get_file",
+      "tags": [
+        "Files"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the file: besg (Europe) or usnv (United States)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/metrics",
+      "operation_id": "get_sync_metrics",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "The region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/diagnostics",
+      "operation_id": "get_sync_diagnostics",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "The region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/settings",
+      "operation_id": "update_sync_settings",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "The region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/apps/{app_id}/bulk-api-access",
+      "operation_id": "set_sync_app_bulk_api_access",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "The region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/apps/{app_id}/cdc-method",
+      "operation_id": "set_sync_app_cdc_method",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "The region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/apps/{app_id}/full-table-scan-frequency",
+      "operation_id": "set_sync_app_full_table_scan_frequency",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "The region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/association-cdc-status",
+      "operation_id": "get_sync_association_cdc_status",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "The region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/workflows/",
+      "operation_id": "list_workflows",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "422"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": false,
+        "in": "query",
+        "description": "Region to filter workflows by. If not provided, all regions will be included.",
+        "nullable": true
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/workflows/id/{workflow_id}/",
+      "operation_id": "get_workflow",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "422"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": false,
+        "in": "query",
+        "description": "Region to get the workflow from. If not provided, multiple regions will be searched. To increase performance, it is recommended to provide a region.",
+        "nullable": true
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/workflows/id/{workflow_id}/versions",
+      "operation_id": "list_workflow_versions",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "422"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": false,
+        "in": "query",
+        "description": "Data region of the resources: besg (Europe) or usnv (United States), as GET /v1/regions lists them.",
+        "nullable": true
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/workflows/id/{workflow_id}/info",
+      "operation_id": "get_workflow_info",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "422"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/workflows",
+      "operation_id": "create_workflow",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "201",
+        "204",
+        "400",
+        "403",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/workflows/{workflow_id}",
+      "operation_id": "update_workflow",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/workflows/{workflow_id}",
+      "operation_id": "delete_workflow",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/workflows/{workflow_id}/duplicate",
+      "operation_id": "duplicate_workflow",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "201",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/workflows/{workflow_id}/draft",
+      "operation_id": "save_workflow_draft",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PUT",
+      "path": "/v1/workspaces/{workspace_id}/workflows/{workflow_id}/draft/steps/{step_id}",
+      "operation_id": "save_workflow_draft_step",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/workflows/{workflow_id}/draft/steps/{step_id}",
+      "operation_id": "delete_workflow_draft_step",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/workflows/{workflow_id}/drafts",
+      "operation_id": "create_workflow_draft",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "201",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/workflows/{workflow_id}/deployments",
+      "operation_id": "deploy_workflow",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "201",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/workflows/{workflow_id}/options",
+      "operation_id": "update_workflow_options",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/workflows/{workflow_id}/runs",
+      "operation_id": "run_workflow",
+      "tags": [
+        "Workflows"
+      ],
+      "responses": [
+        "201",
+        "400",
+        "403",
+        "404",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/workflows/id/{workflow_id}/executions/list-logs",
+      "operation_id": "list_workflow_runs",
+      "tags": [
+        "Workflow runs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": false,
+        "in": "query",
+        "description": "Region of the workflow: besg or usnv. Required, except when List workflow runs reads several workflows through options.workflows",
+        "nullable": true
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/workflows/id/{workflow_id}/executions/logs/between",
+      "operation_id": "list_workflow_run_logs",
+      "tags": [
+        "Workflow runs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "422"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": false,
+        "in": "query",
+        "description": "Region of the workflow: besg or usnv. Required: without it the route answers 404",
+        "nullable": true
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/workflows/id/{workflow_id}/executions/export-capabilities",
+      "operation_id": "get_workflow_run_export_capabilities",
+      "tags": [
+        "Workflow runs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "422"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": false,
+        "in": "query",
+        "description": "Region of the workflow: besg or usnv. Required, except when List workflow runs reads several workflows through options.workflows",
+        "nullable": true
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/workflows/id/{workflow_id}/executions/batch-create",
+      "operation_id": "replay_workflow_runs",
+      "tags": [
+        "Workflow runs"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": false,
+        "in": "query",
+        "description": "Region of the workflow: besg or usnv. Required, except when List workflow runs reads several workflows through options.workflows",
+        "nullable": true
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/workflows/id/{workflow_id}/executions/batch-create-by-filter",
+      "operation_id": "replay_workflow_runs_by_filter",
+      "tags": [
+        "Workflow runs"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": false,
+        "in": "query",
+        "description": "Region of the workflow: besg or usnv. Required, except when List workflow runs reads several workflows through options.workflows",
+        "nullable": true
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/workflows/id/{workflow_id}/executions/batch-resolve-by-filter",
+      "operation_id": "resolve_workflow_runs_by_filter",
+      "tags": [
+        "Workflow runs"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": false,
+        "in": "query",
+        "description": "Region of the workflow: besg or usnv. Required, except when List workflow runs reads several workflows through options.workflows",
+        "nullable": true
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/app-triggers/{app_trigger_id}",
+      "operation_id": "get_app_trigger",
+      "tags": [
+        "App triggers"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspace_id}/app-triggers/{app_trigger_id}",
+      "operation_id": "update_app_trigger",
+      "tags": [
+        "App triggers"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/app-triggers/{app_trigger_id}",
+      "operation_id": "delete_app_trigger",
+      "tags": [
+        "App triggers"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/app-triggers",
+      "operation_id": "create_app_trigger",
+      "tags": [
+        "App triggers"
+      ],
+      "responses": [
+        "201",
+        "204",
+        "400",
+        "403",
+        "409",
+        "422"
+      ],
+      "has_idempotency_key": true,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Region of the resource: besg (Europe) or usnv (United States), as GET /v1/regions lists them",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/email-aliases/{alias}/availability",
+      "operation_id": "check_email_alias_availability",
+      "tags": [
+        "Email aliases"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": false,
+        "in": "query",
+        "description": "workflow_email_trigger only, required: the region of the workflow (besg or usnv)",
+        "nullable": true
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/connections/{connection_id}/reauthorize",
+      "operation_id": "reauthorize_connection",
+      "tags": [
+        "Connections"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the resources",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/helpers/app-schema",
+      "operation_id": "get_app_schema",
+      "tags": [
+        "App schema"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the connection",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/helpers/generate-app-schema",
+      "operation_id": "generate_app_schema",
+      "tags": [
+        "App schema"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the connection",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/bases",
+      "operation_id": "list_syncs",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": null
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/bases",
+      "operation_id": "create_sync",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": null
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}",
+      "operation_id": "get_sync",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "PUT",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}",
+      "operation_id": "edit_sync",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": null
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}",
+      "operation_id": "delete_sync",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/update",
+      "operation_id": "rename_sync",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/status",
+      "operation_id": "get_sync_status",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/switch",
+      "operation_id": "switch_sync",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync (its presence is checked; the value is used as given)",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/apps/{app_id}/delete-protection",
+      "operation_id": "set_sync_app_delete_protection",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/apps/{app_id}/rate-limit",
+      "operation_id": "set_sync_app_rate_limit",
+      "tags": [
+        "Syncs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/webhooks",
+      "operation_id": "list_sync_webhooks",
+      "tags": [
+        "Sync webhooks"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/webhooks",
+      "operation_id": "create_sync_webhook",
+      "tags": [
+        "Sync webhooks"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/webhooks/{webhook_id}",
+      "operation_id": "get_sync_webhook",
+      "tags": [
+        "Sync webhooks"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/webhooks/{webhook_id}",
+      "operation_id": "update_sync_webhook",
+      "tags": [
+        "Sync webhooks"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/webhooks/{webhook_id}",
+      "operation_id": "delete_sync_webhook",
+      "tags": [
+        "Sync webhooks"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/triggers",
+      "operation_id": "list_sync_triggers",
+      "tags": [
+        "Sync triggers"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/triggers",
+      "operation_id": "create_sync_trigger",
+      "tags": [
+        "Sync triggers"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/triggers/{trigger_id}",
+      "operation_id": "get_sync_trigger",
+      "tags": [
+        "Sync triggers"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/triggers/{trigger_id}",
+      "operation_id": "update_sync_trigger",
+      "tags": [
+        "Sync triggers"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/triggers/{trigger_id}",
+      "operation_id": "delete_sync_trigger",
+      "tags": [
+        "Sync triggers"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/bases/{base_id}/triggers/{trigger_id}/update-status",
+      "operation_id": "update_sync_trigger_status",
+      "tags": [
+        "Sync triggers"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the sync",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/issues",
+      "operation_id": "list_sync_issues",
+      "tags": [
+        "Sync issues"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the syncs",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/issues/action",
+      "operation_id": "resolve_sync_issues",
+      "tags": [
+        "Sync issues"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403",
+        "404"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the syncs",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/api-proxy/{api_proxy_id}/regenerate-token",
+      "operation_id": "regenerate_api_proxy_token",
+      "tags": [
+        "API proxies"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": true,
+        "in": "query",
+        "description": "Data region of the API proxy",
+        "nullable": false
+      }
+    },
+    {
+      "source": "openapi-genies.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/genies/run",
+      "operation_id": "run_genie",
+      "tags": [
+        "Genie runs"
+      ],
+      "responses": [
+        "202",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": null
+    },
+    {
+      "source": "openapi-genies.json",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspace_id}/genies/run_wait_result",
+      "operation_id": "run_genie_and_wait",
+      "tags": [
+        "Genie runs"
+      ],
+      "responses": [
+        "200",
+        "204",
+        "400",
+        "403",
+        "404",
+        "409"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": null
+    },
+    {
+      "source": "openapi-genies.json",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspace_id}/genies/run/{conversation_id}",
+      "operation_id": "get_genie_run",
+      "tags": [
+        "Genie runs"
+      ],
+      "responses": [
+        "200",
+        "400",
+        "403"
+      ],
+      "has_idempotency_key": false,
+      "has_429": false,
+      "has_5xx": false,
+      "region_param": {
+        "required": false,
+        "in": "query",
+        "description": "Data region of the resources: the region the run answer carried. Allowed values: besg, usnv. Defaults to the region of the server that answers, so always pass it.",
+        "nullable": false
+      }
+    }
+  ],
+  "connectors_json": [
+    {
+      "slug": "acumatica",
+      "name": "Acumatica",
+      "docs": "https://docs.stacksync.com/connectors/acumatica",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "airtable",
+      "name": "Airtable",
+      "docs": "https://docs.stacksync.com/connectors/airtable",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": true,
+      "auth_types": [
+        "oauth"
+      ],
+      "api_proxy_docs": "https://docs.stacksync.com/api-proxy/airtable"
+    },
+    {
+      "slug": "amazon-rds",
+      "name": "Amazon RDS",
+      "docs": "https://docs.stacksync.com/connectors/postgres",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ],
+      "connects_through": "postgres"
+    },
+    {
+      "slug": "amazon-seller-central",
+      "name": "Amazon Seller Central",
+      "docs": "https://docs.stacksync.com/connectors/amazon-seller-central",
+      "two_way_sync": "read-only",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "attio",
+      "name": "Attio",
+      "docs": "https://docs.stacksync.com/connectors/attio",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": true,
+      "auth_types": [
+        "oauth"
+      ],
+      "api_proxy_docs": "https://docs.stacksync.com/api-proxy/attio"
+    },
+    {
+      "slug": "aurora-mysql",
+      "name": "Aurora (MySQL)",
+      "docs": "https://docs.stacksync.com/connectors/mysql",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ],
+      "connects_through": "mysql"
+    },
+    {
+      "slug": "aurora-postgresql",
+      "name": "Aurora (PostgreSQL)",
+      "docs": "https://docs.stacksync.com/connectors/postgres",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ],
+      "connects_through": "postgres"
+    },
+    {
+      "slug": "aviato",
+      "name": "Aviato",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "aws-s3-bucket",
+      "name": "AWS S3 Bucket",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "bamboohr",
+      "name": "BambooHR",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "better-contact",
+      "name": "Better Contact",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "bigquery",
+      "name": "BigQuery",
+      "docs": "https://docs.stacksync.com/connectors/bigquery",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ]
+    },
+    {
+      "slug": "bird",
+      "name": "Bird",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "campfire",
+      "name": "Campfire",
+      "docs": "https://docs.stacksync.com/connectors/campfire",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "chorus",
+      "name": "Chorus",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "circleback",
+      "name": "Circleback",
+      "docs": "https://docs.stacksync.com/connectors/circleback",
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "clickup",
+      "name": "ClickUp",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "customerio",
+      "name": "Customer.io",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "deposco",
+      "name": "Deposco",
+      "docs": "https://docs.stacksync.com/connectors/deposco",
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "dynamics-365-business-central",
+      "name": "Dynamics 365 Business Central",
+      "docs": "https://docs.stacksync.com/connectors/dynamics-365-business-central",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "dynamics-365-crm",
+      "name": "Dynamics 365 CRM",
+      "docs": "https://docs.stacksync.com/connectors/dynamics-365-crm",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "dynamics-365-finance-and-operations",
+      "name": "Dynamics 365 Finance and Operations",
+      "docs": "https://docs.stacksync.com/connectors/dynamics-365-finance-and-operations",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "ebay",
+      "name": "eBay",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "eclinicalworks",
+      "name": "eClinicalWorks",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "edi",
+      "name": "EDI",
+      "docs": "https://docs.stacksync.com/edi",
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "excel",
+      "name": "Excel",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "extensiv",
+      "name": "Extensiv",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "freshdesk",
+      "name": "Freshdesk",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "freshservice",
+      "name": "Freshservice",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "front",
+      "name": "Front",
+      "docs": "https://docs.stacksync.com/connectors/front",
+      "two_way_sync": "two-way",
+      "workflows": false,
+      "genies_mcp": false,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "full-enrich",
+      "name": "Full Enrich",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "gmail",
+      "name": "Gmail",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "google-chat",
+      "name": "Google Chat",
+      "docs": "https://docs.stacksync.com/connectors/google-chat",
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "google-docs",
+      "name": "Google Docs",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "google-drive",
+      "name": "Google Drive",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "google-sheets",
+      "name": "Google Sheets",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "guesty",
+      "name": "Guesty",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "hubspot",
+      "name": "HubSpot",
+      "docs": "https://docs.stacksync.com/connectors/hubspot",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": true,
+      "auth_types": [
+        "oauth"
+      ],
+      "read_only_objects": true,
+      "api_proxy_docs": "https://docs.stacksync.com/api-proxy/hubspot"
+    },
+    {
+      "slug": "hyperline",
+      "name": "Hyperline",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "lemlist",
+      "name": "Lemlist",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "mariadb",
+      "name": "MariaDB",
+      "docs": "https://docs.stacksync.com/connectors/mariadb",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ],
+      "connects_through": "mysql"
+    },
+    {
+      "slug": "marketo",
+      "name": "Marketo",
+      "docs": "https://docs.stacksync.com/connectors/marketo",
+      "two_way_sync": "read-only",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "microsoft-outlook",
+      "name": "Microsoft Outlook",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "microsoft-teams",
+      "name": "Microsoft Teams",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "monday",
+      "name": "Monday.com",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "mongodb",
+      "name": "MongoDB",
+      "docs": "https://docs.stacksync.com/connectors/mongodb",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ]
+    },
+    {
+      "slug": "motherduck",
+      "name": "MotherDuck",
+      "docs": "https://docs.stacksync.com/connectors/motherduck",
+      "two_way_sync": "two-way",
+      "workflows": false,
+      "genies_mcp": false,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "mysql",
+      "name": "MySQL",
+      "docs": "https://docs.stacksync.com/connectors/mysql",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ]
+    },
+    {
+      "slug": "netsuite",
+      "name": "NetSuite",
+      "docs": "https://docs.stacksync.com/connectors/netsuite",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "netsuite-suiteanalytics-connect",
+      "name": "NetSuite SuiteAnalytics Connect",
+      "docs": "https://docs.stacksync.com/connectors/netsuite-suiteanalytics-connect",
+      "two_way_sync": "read-only",
+      "workflows": true,
+      "genies_mcp": false,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ],
+      "workflow_triggers_only": true
+    },
+    {
+      "slug": "nextgen",
+      "name": "NextGen",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "notion",
+      "name": "Notion",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "odoo",
+      "name": "Odoo",
+      "docs": "https://docs.stacksync.com/connectors/odoo",
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "oracle-db",
+      "name": "Oracle DB",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ]
+    },
+    {
+      "slug": "paypal",
+      "name": "PayPal",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "pipedrive",
+      "name": "Pipedrive",
+      "docs": "https://docs.stacksync.com/connectors/pipedrive",
+      "two_way_sync": "two-way",
+      "workflows": false,
+      "genies_mcp": false,
+      "api_proxy": true,
+      "auth_types": [
+        "oauth"
+      ],
+      "api_proxy_docs": "https://docs.stacksync.com/api-proxy/pipedrive"
+    },
+    {
+      "slug": "postgres",
+      "name": "Postgres",
+      "docs": "https://docs.stacksync.com/connectors/postgres",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ]
+    },
+    {
+      "slug": "postgres-heroku",
+      "name": "Postgres Heroku",
+      "docs": "https://docs.stacksync.com/connectors/postgres",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ],
+      "connects_through": "postgres"
+    },
+    {
+      "slug": "quickbooks",
+      "name": "QuickBooks",
+      "docs": "https://docs.stacksync.com/connectors/quickbooks",
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "render-postgres",
+      "name": "Render Postgres",
+      "docs": "https://docs.stacksync.com/connectors/postgres",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ],
+      "connects_through": "postgres"
+    },
+    {
+      "slug": "resend",
+      "name": "Resend",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "rillet",
+      "name": "Rillet",
+      "docs": "https://docs.stacksync.com/connectors/rillet",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "ringcentral",
+      "name": "RingCentral",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "salesforce",
+      "name": "Salesforce",
+      "docs": "https://docs.stacksync.com/connectors/salesforce",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": true,
+      "auth_types": [
+        "oauth"
+      ],
+      "api_proxy_docs": "https://docs.stacksync.com/api-proxy/salesforce"
+    },
+    {
+      "slug": "sap-business-one",
+      "name": "SAP Business One",
+      "docs": "https://docs.stacksync.com/connectors/sap-business-one",
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ]
+    },
+    {
+      "slug": "sendgrid",
+      "name": "SendGrid",
+      "docs": "https://docs.stacksync.com/connectors/sendgrid",
+      "two_way_sync": "read-only",
+      "workflows": false,
+      "genies_mcp": false,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "sftp",
+      "name": "SFTP",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ]
+    },
+    {
+      "slug": "shopify",
+      "name": "Shopify",
+      "docs": "https://docs.stacksync.com/connectors/shopify",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ],
+      "read_only_objects": true
+    },
+    {
+      "slug": "slack",
+      "name": "Slack",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "snowflake",
+      "name": "Snowflake",
+      "docs": "https://docs.stacksync.com/connectors/snowflake",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ]
+    },
+    {
+      "slug": "sql-server",
+      "name": "SQL Server (MSSQL)",
+      "docs": "https://docs.stacksync.com/connectors/sql-server",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "credentials"
+      ]
+    },
+    {
+      "slug": "stripe",
+      "name": "Stripe",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "supabase",
+      "name": "Supabase",
+      "docs": "https://docs.stacksync.com/connectors/postgres",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ],
+      "connects_through": "postgres"
+    },
+    {
+      "slug": "tiktok-shop",
+      "name": "TikTok Shop",
+      "docs": "https://docs.stacksync.com/connectors/tiktok-shop",
+      "two_way_sync": "read-only",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "trestleiq",
+      "name": "Trestle IQ",
+      "docs": "https://docs.stacksync.com/connectors/trestleiq",
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "twenty-crm",
+      "name": "Twenty CRM",
+      "docs": "https://docs.stacksync.com/connectors/twenty-crm",
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "twilio",
+      "name": "Twilio",
+      "docs": "https://docs.stacksync.com/connectors/twilio",
+      "two_way_sync": "read-only",
+      "workflows": false,
+      "genies_mcp": false,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "vitally",
+      "name": "Vitally",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "vitally-analytics",
+      "name": "Vitally Analytics",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "api_key"
+      ]
+    },
+    {
+      "slug": "xero",
+      "name": "Xero",
+      "docs": "https://docs.stacksync.com/connectors/xero",
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "zendesk",
+      "name": "Zendesk",
+      "docs": "https://docs.stacksync.com/connectors/zendesk",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "zoho",
+      "name": "Zoho CRM",
+      "docs": "https://docs.stacksync.com/connectors/zoho",
+      "two_way_sync": "two-way",
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    },
+    {
+      "slug": "zoho-salesiq",
+      "name": "Zoho SalesIQ",
+      "docs": null,
+      "two_way_sync": null,
+      "workflows": true,
+      "genies_mcp": true,
+      "api_proxy": false,
+      "auth_types": [
+        "oauth"
+      ]
+    }
+  ],
+  "skills_apps_json": [
+    {
+      "slug": "acumatica",
+      "display_name": "Acumatica",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "airtable",
+      "display_name": "Airtable",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "amazon-s3",
+      "display_name": "Amazon S3",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "amazon-seller-central",
+      "display_name": "Amazon Seller Central",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "attio",
+      "display_name": "Attio",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "aviato",
+      "display_name": "Aviato",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "bamboohr",
+      "display_name": "BambooHR",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "better-contact",
+      "display_name": "BetterContact",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "bigquery",
+      "display_name": "BigQuery",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "campfire",
+      "display_name": "Campfire",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "crustdata",
+      "display_name": "Crustdata",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "customer-io",
+      "display_name": "Customer.io",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "dynamics365-business-central",
+      "display_name": "Microsoft Dynamics 365 Business Central",
+      "sources": [
+        "sync"
+      ]
+    },
+    {
+      "slug": "dynamics365-crm",
+      "display_name": "Microsoft Dynamics 365 CRM",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "dynamics365-finance",
+      "display_name": "Microsoft Dynamics 365 Finance and Operations",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "extensiv",
+      "display_name": "Extensiv",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "front",
+      "display_name": "Front",
+      "sources": [
+        "sync"
+      ]
+    },
+    {
+      "slug": "full-enrich",
+      "display_name": "FullEnrich",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "google-sheets",
+      "display_name": "Google Sheets",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "hubspot",
+      "display_name": "HubSpot",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "klaviyo",
+      "display_name": "Klaviyo",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "lemlist",
+      "display_name": "lemlist",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "marketo",
+      "display_name": "Marketo",
+      "sources": [
+        "sync"
+      ]
+    },
+    {
+      "slug": "microsoft-teams",
+      "display_name": "Microsoft Teams",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "monday",
+      "display_name": "monday.com",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "mongodb",
+      "display_name": "MongoDB",
+      "sources": [
+        "sync"
+      ]
+    },
+    {
+      "slug": "motherduck",
+      "display_name": "MotherDuck",
+      "sources": [
+        "sync"
+      ]
+    },
+    {
+      "slug": "mysql",
+      "display_name": "MySQL",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "netsuite",
+      "display_name": "NetSuite",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "nextgen",
+      "display_name": "NextGen Enterprise",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "orderful",
+      "display_name": "Orderful",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "pipedrive",
+      "display_name": "Pipedrive",
+      "sources": [
+        "sync"
+      ]
+    },
+    {
+      "slug": "postgres",
+      "display_name": "PostgreSQL",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "resend",
+      "display_name": "Resend",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "rillet",
+      "display_name": "Rillet",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "salesforce",
+      "display_name": "Salesforce",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "sendgrid",
+      "display_name": "SendGrid",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "shopify",
+      "display_name": "Shopify",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "slack",
+      "display_name": "Slack",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "snowflake",
+      "display_name": "Snowflake",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "sqlserver",
+      "display_name": "SQL Server",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "stripe",
+      "display_name": "Stripe",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "suiteanalytics",
+      "display_name": "NetSuite SuiteAnalytics",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "tiktok-shop",
+      "display_name": "TikTok Shop",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "twilio",
+      "display_name": "Twilio",
+      "sources": [
+        "sync"
+      ]
+    },
+    {
+      "slug": "vitally",
+      "display_name": "Vitally",
+      "sources": [
+        "workflows"
+      ]
+    },
+    {
+      "slug": "zendesk",
+      "display_name": "Zendesk",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "zoho-crm",
+      "display_name": "Zoho CRM",
+      "sources": [
+        "sync",
+        "workflows"
+      ]
+    },
+    {
+      "slug": "zoho-salesiq",
+      "display_name": "Zoho SalesIQ",
+      "sources": [
+        "workflows"
+      ]
+    }
+  ],
+  "slug_conflicts": [
+    {
+      "app_slug": "amazon-s3",
+      "connector_slug": "aws-s3-bucket",
+      "display": "Amazon S3 / AWS S3 Bucket"
+    },
+    {
+      "app_slug": "customer-io",
+      "connector_slug": "customerio",
+      "display": "Customer.io"
+    },
+    {
+      "app_slug": "dynamics365-business-central",
+      "connector_slug": "dynamics-365-business-central",
+      "display": "Microsoft Dynamics 365 Business Central"
+    },
+    {
+      "app_slug": "dynamics365-crm",
+      "connector_slug": "dynamics-365-crm",
+      "display": "Microsoft Dynamics 365 CRM"
+    },
+    {
+      "app_slug": "dynamics365-finance",
+      "connector_slug": "dynamics-365-finance-and-operations",
+      "display": "Microsoft Dynamics 365 Finance & Operations"
+    },
+    {
+      "app_slug": "sqlserver",
+      "connector_slug": "sql-server",
+      "display": "Microsoft SQL Server"
+    }
+  ],
+  "missing_in_apps_json": [
+    "amazon-rds",
+    "aurora-mysql",
+    "aurora-postgresql",
+    "aws-s3-bucket",
+    "bird",
+    "chorus",
+    "circleback",
+    "clickup",
+    "customerio",
+    "deposco",
+    "dynamics-365-business-central",
+    "dynamics-365-crm",
+    "dynamics-365-finance-and-operations",
+    "ebay",
+    "eclinicalworks",
+    "edi",
+    "excel",
+    "freshdesk",
+    "freshservice",
+    "gmail",
+    "google-chat",
+    "google-docs",
+    "google-drive",
+    "guesty",
+    "hyperline",
+    "mariadb",
+    "microsoft-outlook",
+    "netsuite-suiteanalytics-connect",
+    "notion",
+    "odoo",
+    "oracle-db",
+    "paypal",
+    "postgres-heroku",
+    "quickbooks",
+    "render-postgres",
+    "ringcentral",
+    "sap-business-one",
+    "sftp",
+    "sql-server",
+    "supabase",
+    "trestleiq",
+    "twenty-crm",
+    "vitally-analytics",
+    "xero",
+    "zoho"
+  ],
+  "missing_in_connectors_json": [
+    "amazon-s3",
+    "crustdata",
+    "customer-io",
+    "dynamics365-business-central",
+    "dynamics365-crm",
+    "dynamics365-finance",
+    "klaviyo",
+    "orderful",
+    "sqlserver",
+    "suiteanalytics",
+    "zoho-crm"
+  ],
+  "live_ask_api_probe": {
+    "endpoint": "POST https://docs.stacksync.com/api/ask",
+    "mcp_endpoint": "POST https://docs.stacksync.com/api/mcp (tools/call: ask)",
+    "documented_unavailable_status": 503,
+    "observed_http_status": 500,
+    "observed_body_bytes": 0,
+    "observed_mcp_error": "Failed after 3 attempts. Last error: AI_APICallError: Bad Gateway",
+    "observed_ui_message": "Something went wrong. An error occurred. Try again",
+    "cf_ray": "a6dbbaf50c80f80a-YYZ"
+  }
+}

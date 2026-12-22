@@ -1,0 +1,14 @@
+diff --git a/scripts/lib/skill-files.mjs b/scripts/lib/skill-files.mjs
+index 4e96e22..cc15b5f 100644
+--- a/scripts/lib/skill-files.mjs
++++ b/scripts/lib/skill-files.mjs
+@@ -130,7 +130,8 @@ export function readJsonFile(filePath) {
+ }
+ 
+ export function displayPath(repositoryRoot, filePath) {
+-  return relative(repositoryRoot, filePath) || basename(filePath);
++  const rel = relative(repositoryRoot, filePath) || basename(filePath);
++  return rel.split(sep).join('/');
+ }
+ 
+ export function isRunDirectly(moduleUrl) {

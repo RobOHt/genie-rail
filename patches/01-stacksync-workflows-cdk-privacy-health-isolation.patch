@@ -1,0 +1,94 @@
+diff --git a/lib/stacksync_cdk/app.py b/lib/stacksync_cdk/app.py
+index a16e727..42df0a0 100644
+--- a/lib/stacksync_cdk/app.py
++++ b/lib/stacksync_cdk/app.py
+@@ -27,7 +27,9 @@ import logging
+ import os
+ import re
+ import sys
++from contextlib import contextmanager
+ from dataclasses import asdict, dataclass
++import traceback
+ from types import ModuleType
+ from typing import Any, Callable
+ 
+@@ -120,7 +122,7 @@ def _load_module_config(version_dir: str, unique: str) -> tuple[ModuleConfig, st
+         config_module = _import_from_path(f"{unique}_config", config_path)
+     except Exception as error:
+         # The app keeps serving with the defaults, but /health answers 503 so a deploy never takes traffic with it
+-        logging.getLogger(__name__).error("Could not load %s: %s", config_path, error)
++        logging.getLogger(__name__).error("Could not load %s: %s", config_path, type(error).__name__)
+         return ModuleConfig(), type(error).__name__
+     candidate = getattr(config_module, "CONFIG", None)
+     return (candidate if isinstance(candidate, ModuleConfig) else ModuleConfig()), None
+@@ -154,12 +156,35 @@ def _discover_modules(modules_dir: str) -> list[_DiscoveredModule]:
+     return discovered
+ 
+ 
++@contextmanager
++def _scoped_module_imports(version_dir: str, unique: str):
++    """Isolate sibling helper imports per module version so v1 and v2 never shadow each other in sys.modules."""
++    abs_dir = os.path.abspath(version_dir)
++    saved_modules = dict(sys.modules)
++    sys.path.insert(0, abs_dir)
++    try:
++        yield
++    finally:
++        if abs_dir in sys.path:
++            sys.path.remove(abs_dir)
++        # Re-key any sibling module loaded from this version_dir under a version-scoped name
++        # so a later version with the same helper filename does not inherit an earlier version's module.
++        for mod_name in list(sys.modules.keys()):
++            if mod_name in saved_modules:
++                continue
++            mod = sys.modules.get(mod_name)
++            mod_file = getattr(mod, "__file__", None)
++            if mod_file and os.path.abspath(mod_file).startswith(abs_dir + os.sep):
++                sys.modules[f"__stacksync_scoped_{unique}__{mod_name}"] = sys.modules.pop(mod_name)
++
++
+ def _load_handler(version_dir: str, kind: str, unique: str) -> Callable[..., Any] | None:
+     """Import ``<kind>.py`` and return its ``<kind>`` handler function, if present."""
+     path = os.path.join(version_dir, f"{kind}.py")
+     if not os.path.isfile(path):
+         return None
+-    handler = getattr(_import_from_path(f"{unique}_{kind}", path), kind, None)
++    with _scoped_module_imports(version_dir, unique):
++        handler = getattr(_import_from_path(f"{unique}_{kind}", path), kind, None)
+     return handler if callable(handler) else None
+ 
+ 
+@@ -226,8 +251,11 @@ def _make_view(
+         except ManagedError as error:
+             return Response.error(error)
+         except Exception as error:  # noqa: BLE001 - surfaced as a flat 500 envelope
+-            current_app.logger.exception("Unhandled error in %s handler", kind)
+-            return Response.error(error, status_code=500)
++            frames = "".join(traceback.format_tb(error.__traceback__))
++            current_app.logger.error(
++                "Unhandled %s in %s handler\n%s", type(error).__name__, kind, frames
++            )
++            return Response.error(f"Internal server error ({type(error).__name__})", status_code=500)
+ 
+     return view
+ 
+@@ -238,9 +266,7 @@ def _register_module(
+     prefix = f"/{module.module_type}/v{module.version}"
+     unique = f"{module.module_type}_v{module.version}"
+ 
+-    # Let handlers import sibling helper modules placed next to them.
+-    if module.version_dir not in sys.path:
+-        sys.path.insert(0, module.version_dir)
++    # Sibling helper modules are isolated per version directory inside _load_handler.
+ 
+     # Each kind wraps its handler's return into the endpoint's response envelope.
+     wrappers: dict[str, Callable[[Any], Any]] = {
+@@ -386,6 +412,8 @@ def create_app(root: str | None = None) -> Flask:
+         for module in modules
+         if module.config_error
+     ]
++    if not modules:
++        failed_checks.append({"check": "modules", "reason": "no module version discovered under modules/"})
+ 
+     @app.get("/health")
+     def health() -> Any:

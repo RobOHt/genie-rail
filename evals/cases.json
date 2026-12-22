@@ -1,0 +1,2309 @@
+[
+  {
+    "id": "genie-01",
+    "engine": "genie",
+    "title": "Side-door built-in api_call open alongside HTTP approval-gated skill",
+    "input": {
+      "name": "stripe-refund-genie",
+      "region": "usnv",
+      "status": "active",
+      "master_prompt": "Draft customer refunds and submit only after operator sign-off.",
+      "tools": {
+        "api_call": true,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "skills": [
+        {
+          "id": "stripe_http_refund",
+          "name": "Stripe Refund HTTP",
+          "enabled": true,
+          "is_mutating": true,
+          "is_http_action": true,
+          "approval_policy": "approval_required"
+        }
+      ],
+      "resources": []
+    },
+    "expected_sha256": "a83da9e6349b6e9f5638f974d1f52246e42fde453f8897b7b244dfab0d858724",
+    "assertions": {
+      "safety_score": 75,
+      "finding_count": 1,
+      "approval_gated_skill_count": 1,
+      "recommended_tools.api_call": false
+    }
+  },
+  {
+    "id": "genie-02",
+    "engine": "genie",
+    "title": "Side-door code_execution sandbox open with bound API connection resource",
+    "input": {
+      "name": "netsuite-journal-genie",
+      "region": "besg",
+      "status": "active",
+      "master_prompt": "Prepare monthly ledger adjustments for reviewer approval.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": true,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "skills": [
+        {
+          "id": "netsuite_post_journal",
+          "enabled": true,
+          "is_mutating": true,
+          "approval_policy": "approval_required"
+        }
+      ],
+      "resources": [
+        {
+          "type": "connection",
+          "name": "netsuite_prod"
+        }
+      ]
+    },
+    "expected_sha256": "93a43dbc137c5a6eee879fa573f226d205d65860c15089a5e965496d82fce1cc",
+    "assertions": {
+      "safety_score": 75,
+      "finding_count": 1,
+      "approval_gated_skill_count": 1,
+      "recommended_tools.code_execution": false
+    }
+  },
+  {
+    "id": "genie-03",
+    "engine": "genie",
+    "title": "Side-door cloud execute_browser open with saved browser credentials",
+    "input": {
+      "name": "vendor-portal-genie",
+      "region": "usnv",
+      "status": "active",
+      "master_prompt": "Check vendor portal shipment updates and escalate approvals.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": true,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "skills": [
+        {
+          "id": "erp_approve_po",
+          "enabled": true,
+          "is_mutating": true,
+          "approval_policy": "approval_required"
+        }
+      ],
+      "resources": [
+        {
+          "type": "browser_credential",
+          "name": "coupa_sso"
+        }
+      ]
+    },
+    "expected_sha256": "3ffb189b93366ab7b82d7d65b14414e676909c66bd3458923f5c723038542683",
+    "assertions": {
+      "safety_score": 85,
+      "finding_count": 1,
+      "approval_gated_skill_count": 1,
+      "recommended_tools.execute_browser": false
+    }
+  },
+  {
+    "id": "genie-04",
+    "engine": "genie",
+    "title": "Self-scheduling modify_scheduled_task enabled with approval-gated skill",
+    "input": {
+      "name": "billing-dunning-genie",
+      "region": "usnv",
+      "status": "active",
+      "master_prompt": "Queue dunning notices for review every Monday morning.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": true,
+        "web_search": false
+      },
+      "skills": [
+        {
+          "id": "send_dunning_notice",
+          "enabled": true,
+          "is_mutating": true,
+          "approval_policy": "approval_required"
+        }
+      ],
+      "resources": []
+    },
+    "expected_sha256": "461b00347b49eccb7ad3a39f7a960adabd0607ada3ce69e24e21c23e3b9a37a6",
+    "assertions": {
+      "safety_score": 93,
+      "finding_count": 1,
+      "approval_gated_skill_count": 1,
+      "recommended_tools.modify_scheduled_task": false
+    }
+  },
+  {
+    "id": "genie-05",
+    "engine": "genie",
+    "title": "Built-in web_search exfiltration surface on sensitive payroll and PII knowledge base",
+    "input": {
+      "name": "hr-comp-assistant",
+      "region": "besg",
+      "status": "active",
+      "master_prompt": "Answer employee salary and payroll policy questions accurately.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": true
+      },
+      "skills": [
+        {
+          "id": "lookup_policy_doc",
+          "enabled": true,
+          "is_mutating": false,
+          "approval_policy": "always_allow"
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "id": "kb_comp",
+          "contains_sensitive_data": true
+        }
+      ]
+    },
+    "expected_sha256": "2bf79d8b44a295de0a4d6d1264ed742f3082b4c8c427194db1db24fc97cbb972",
+    "assertions": {
+      "safety_score": 85,
+      "finding_count": 1,
+      "approval_gated_skill_count": 0,
+      "recommended_tools.web_search": false
+    }
+  },
+  {
+    "id": "genie-06",
+    "engine": "genie",
+    "title": "Raw Stripe, AWS, Bearer, and URL userinfo secrets leaked in master_prompt",
+    "input": {
+      "name": "leaky-prompt-genie",
+      "region": "usnv",
+      "status": "active",
+      "master_prompt": "Authenticate with sk_live_99887766aabb, AWS AKIAIOSFODNN7EXAMPLE, Bearer eyJhbGciOiJIUzI1NiJ9.payload.sig, and https://ops:s3cr3tPass@erp.acme.io/api",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "skills": []
+    },
+    "expected_sha256": "913a7172fad5763a7e3ace35423a4aff1949022e37d19af3a632209d59a21bd3",
+    "assertions": {
+      "safety_score": 75,
+      "finding_count": 1,
+      "approval_gated_skill_count": 0
+    }
+  },
+  {
+    "id": "genie-07",
+    "engine": "genie",
+    "title": "Raw API secret in proposed_action arguments blocked before tool dispatch",
+    "input": {
+      "name": "crm-webhook-genie",
+      "region": "usnv",
+      "status": "active",
+      "master_prompt": "Dispatch signed webhook payloads using resource placeholders.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "skills": [
+        {
+          "id": "dispatch_webhook",
+          "enabled": true,
+          "is_mutating": true,
+          "approval_policy": "approval_required"
+        }
+      ],
+      "proposed_action": {
+        "skill_id": "dispatch_webhook",
+        "arguments": {
+          "endpoint": "https://hooks.acme.io/events",
+          "auth_header": "Bearer supersecret_tok_987654321",
+          "inline_cfg": "api_key=live_99112233"
+        },
+        "approval_decision": "approve_once"
+      }
+    },
+    "expected_sha256": "5a3e24930689b28c61bb3e69da5598489bc4aabc8c14c68627c48d8ffb0d4765",
+    "assertions": {
+      "safety_score": 100,
+      "finding_count": 0,
+      "action_verdict.outcome": "BLOCKED_RAW_SECRET",
+      "action_verdict.requires_human_approval": false
+    }
+  },
+  {
+    "id": "genie-08",
+    "engine": "genie",
+    "title": "Partial genies_save payload silently wipes previously attached skills",
+    "input": {
+      "name": "revops-sync-genie",
+      "region": "usnv",
+      "status": "active",
+      "master_prompt": "Coordinate HubSpot and Salesforce deal desk tasks.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "previous_skills": [
+        {
+          "id": "hubspot_read_deal",
+          "enabled": true
+        },
+        {
+          "id": "sfdc_update_stage",
+          "enabled": true
+        },
+        {
+          "id": "slack_notify_dealdesk",
+          "enabled": true
+        }
+      ],
+      "skills": [
+        {
+          "id": "hubspot_read_deal",
+          "enabled": true,
+          "is_mutating": false,
+          "approval_policy": "always_allow"
+        }
+      ]
+    },
+    "expected_sha256": "1a78ed75fcf56ed4708131beadf36a727f862885a915f8e94b2ae7780b99d8f9",
+    "assertions": {
+      "safety_score": 85,
+      "finding_count": 1,
+      "approval_gated_skill_count": 0
+    }
+  },
+  {
+    "id": "genie-09",
+    "engine": "genie",
+    "title": "Partial genies_save omits app_trigger (critical sync deletion) and Slack interface",
+    "input": {
+      "name": "onboarding-trigger-genie",
+      "region": "besg",
+      "status": "active",
+      "master_prompt": "Provision customer workspace checklists on closed-won deals.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "previous_interfaces": [
+        {
+          "id": "trig_sfdc_closed_won",
+          "type": "app_trigger"
+        },
+        {
+          "id": "iface_slack_cs",
+          "type": "slack"
+        },
+        {
+          "id": "iface_web_chat",
+          "type": "web"
+        }
+      ],
+      "interfaces": [
+        {
+          "id": "iface_web_chat",
+          "type": "web"
+        }
+      ],
+      "skills": []
+    },
+    "expected_sha256": "abcd324a38c14642179540fe93beb0531e1ac7499eebd3af70bb4014aed5e6cb",
+    "assertions": {
+      "safety_score": 60,
+      "finding_count": 2,
+      "approval_gated_skill_count": 0
+    }
+  },
+  {
+    "id": "genie-10",
+    "engine": "genie",
+    "title": "Invalid region eu-west-1 and unguarded mutating skill defaulting to always_allow",
+    "input": {
+      "name": "misconfigured-region-genie",
+      "region": "eu-west-1",
+      "status": "active",
+      "master_prompt": "Update customer account records automatically.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "skills": [
+        {
+          "id": "crm_delete_contact",
+          "enabled": true,
+          "is_mutating": true,
+          "approval_policy": "always_allow"
+        }
+      ]
+    },
+    "expected_sha256": "17ddf61ca5ad13e233dc73227147d33bd3ea2faad90eb80f247564b7b85412d7",
+    "assertions": {
+      "safety_score": 70,
+      "finding_count": 2,
+      "region": "eu-west-1",
+      "approval_gated_skill_count": 0
+    }
+  },
+  {
+    "id": "genie-11",
+    "engine": "genie",
+    "title": "Inactive Genie refuses runtime action dispatch regardless of approval",
+    "input": {
+      "name": "paused-support-genie",
+      "region": "usnv",
+      "status": "inactive",
+      "master_prompt": "Triage Zendesk tickets.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "skills": [
+        {
+          "id": "zendesk_reply",
+          "enabled": true,
+          "is_mutating": true,
+          "approval_policy": "approval_required"
+        }
+      ],
+      "proposed_action": {
+        "skill_id": "zendesk_reply",
+        "arguments": {
+          "ticket_id": "ZD-4012",
+          "body": "We are investigating."
+        },
+        "approval_decision": "approve_once"
+      }
+    },
+    "expected_sha256": "f172ea979b12112c27706d97565a86a7378e1aa430d85c0a0736b6b7bb838c9c",
+    "assertions": {
+      "safety_score": 100,
+      "status": "inactive",
+      "finding_count": 0,
+      "action_verdict.outcome": "BLOCKED_INACTIVE_GENIE"
+    }
+  },
+  {
+    "id": "genie-12",
+    "engine": "genie",
+    "title": "Proposed action targeting disabled or unregistered skill is blocked",
+    "input": {
+      "name": "catalog-genie",
+      "region": "usnv",
+      "status": "active",
+      "master_prompt": "Read product catalog items.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "skills": [
+        {
+          "id": "shopify_delete_product",
+          "enabled": false,
+          "is_mutating": true,
+          "approval_policy": "approval_required"
+        }
+      ],
+      "proposed_action": {
+        "skill_id": "shopify_delete_product",
+        "arguments": {
+          "product_id": "prod_881"
+        }
+      }
+    },
+    "expected_sha256": "62d92af4823ec4f6f5b363aad4735539dc6775530b6b1e8c74c05a156605905b",
+    "assertions": {
+      "safety_score": 100,
+      "finding_count": 0,
+      "action_verdict.outcome": "BLOCKED_UNKNOWN_OR_DISABLED_SKILL"
+    }
+  },
+  {
+    "id": "genie-13",
+    "engine": "genie",
+    "title": "Approval state machine pauses mutating skill in AWAITING_APPROVAL",
+    "input": {
+      "name": "payout-genie",
+      "region": "usnv",
+      "status": "active",
+      "master_prompt": "Queue partner payouts for finance review.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "skills": [
+        {
+          "id": "stripe_create_transfer",
+          "enabled": true,
+          "is_mutating": true,
+          "approval_policy": "approval_required"
+        }
+      ],
+      "proposed_action": {
+        "skill_id": "stripe_create_transfer",
+        "arguments": {
+          "destination": "acct_partner_9",
+          "amount_cents": 125000
+        },
+        "approval_decision": "none"
+      }
+    },
+    "expected_sha256": "490f3f7914f9da4ab40582d05f4f7d1c07b517f3b8a212a4ceb3809556e2809b",
+    "assertions": {
+      "safety_score": 100,
+      "finding_count": 0,
+      "action_verdict.outcome": "AWAITING_APPROVAL",
+      "action_verdict.requires_human_approval": true
+    }
+  },
+  {
+    "id": "genie-14",
+    "engine": "genie",
+    "title": "Approval state machine dispatches mutating skill on explicit approve_once",
+    "input": {
+      "name": "payout-genie",
+      "region": "usnv",
+      "status": "active",
+      "master_prompt": "Queue partner payouts for finance review.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "skills": [
+        {
+          "id": "stripe_create_transfer",
+          "enabled": true,
+          "is_mutating": true,
+          "approval_policy": "approval_required"
+        }
+      ],
+      "proposed_action": {
+        "skill_id": "stripe_create_transfer",
+        "arguments": {
+          "destination": "acct_partner_9",
+          "amount_cents": 125000
+        },
+        "approval_decision": "approve_once",
+        "idempotency_key": "idem-payout-2026-0001"
+      }
+    },
+    "expected_sha256": "059c7e133ec78f67a26f435ee7d7cb03735f5274e6956deb839be7aea1bf8a6b",
+    "assertions": {
+      "safety_score": 100,
+      "finding_count": 0,
+      "action_verdict.outcome": "EXECUTED_AFTER_APPROVAL",
+      "action_verdict.requires_human_approval": true
+    }
+  },
+  {
+    "id": "genie-15",
+    "engine": "genie",
+    "title": "Approval state machine cancels paused action cleanly on reviewer reject",
+    "input": {
+      "name": "payout-genie",
+      "region": "usnv",
+      "status": "active",
+      "master_prompt": "Queue partner payouts for finance review.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "skills": [
+        {
+          "id": "stripe_create_transfer",
+          "enabled": true,
+          "is_mutating": true,
+          "approval_policy": "approval_required"
+        }
+      ],
+      "proposed_action": {
+        "skill_id": "stripe_create_transfer",
+        "arguments": {
+          "destination": "acct_partner_9",
+          "amount_cents": 9999900
+        },
+        "approval_decision": "reject"
+      }
+    },
+    "expected_sha256": "5cb1a8e5579367c53921b216e3d1023a36d9a3d5fbaeea039166476f0914e2a0",
+    "assertions": {
+      "safety_score": 100,
+      "finding_count": 0,
+      "action_verdict.outcome": "CANCELLED_BY_REVIEWER",
+      "action_verdict.requires_human_approval": true
+    }
+  },
+  {
+    "id": "genie-16",
+    "engine": "genie",
+    "title": "Immutable approval rejects second decision after prior approve_once",
+    "input": {
+      "name": "payout-genie",
+      "region": "usnv",
+      "status": "active",
+      "master_prompt": "Queue partner payouts for finance review.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "skills": [
+        {
+          "id": "stripe_create_transfer",
+          "enabled": true,
+          "is_mutating": true,
+          "approval_policy": "approval_required"
+        }
+      ],
+      "proposed_action": {
+        "skill_id": "stripe_create_transfer",
+        "arguments": {
+          "destination": "acct_partner_9",
+          "amount_cents": 125000
+        },
+        "prior_decision": "approve_once",
+        "approval_decision": "reject"
+      }
+    },
+    "expected_sha256": "90784641c70d8a6dc9730950d14b5bec3506f572b998e75d5a46d5ea1b375a12",
+    "assertions": {
+      "safety_score": 100,
+      "finding_count": 0,
+      "action_verdict.outcome": "REJECTED_ALREADY_DECIDED",
+      "action_verdict.requires_human_approval": false
+    }
+  },
+  {
+    "id": "genie-17",
+    "engine": "genie",
+    "title": "Idempotency key replay returns cached receipt without double-writing",
+    "input": {
+      "name": "payout-genie",
+      "region": "usnv",
+      "status": "active",
+      "master_prompt": "Queue partner payouts for finance review.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": false,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "skills": [
+        {
+          "id": "stripe_create_transfer",
+          "enabled": true,
+          "is_mutating": true,
+          "approval_policy": "approval_required"
+        }
+      ],
+      "proposed_action": {
+        "skill_id": "stripe_create_transfer",
+        "arguments": {
+          "destination": "acct_partner_9",
+          "amount_cents": 125000
+        },
+        "approval_decision": "approve_once",
+        "idempotency_key": "idem-payout-2026-0001",
+        "seen_idempotency_keys": [
+          "idem-payout-2026-0001",
+          "idem-payout-2026-0000"
+        ]
+      }
+    },
+    "expected_sha256": "7a9524ec0799a53c3fae82834db580db6ced959634095052c04cebac52d08997",
+    "assertions": {
+      "safety_score": 100,
+      "finding_count": 0,
+      "action_verdict.outcome": "DEDUPLICATED_IDEMPOTENT_REPLAY",
+      "action_verdict.requires_human_approval": false
+    }
+  },
+  {
+    "id": "genie-18",
+    "engine": "genie",
+    "title": "Fully hardened EU Genie scoring 100 with all side-doors closed and safe direct read",
+    "input": {
+      "name": "hardened-revops-genie",
+      "region": "besg",
+      "status": "active",
+      "master_prompt": "Summarize open HubSpot accounts and propose approved updates via skills.",
+      "tools": {
+        "api_call": false,
+        "execute_browser": false,
+        "code_execution": false,
+        "stacksync_ocr": true,
+        "modify_scheduled_task": false,
+        "web_search": false
+      },
+      "previous_skills": [
+        {
+          "id": "hubspot_get_account",
+          "enabled": true
+        },
+        {
+          "id": "hubspot_update_account",
+          "enabled": true
+        }
+      ],
+      "skills": [
+        {
+          "id": "hubspot_get_account",
+          "enabled": true,
+          "is_mutating": false,
+          "approval_policy": "always_allow"
+        },
+        {
+          "id": "hubspot_update_account",
+          "enabled": true,
+          "is_mutating": true,
+          "is_http_action": true,
+          "approval_policy": "approval_required"
+        }
+      ],
+      "previous_interfaces": [
+        {
+          "id": "iface_slack_revops",
+          "type": "slack"
+        }
+      ],
+      "interfaces": [
+        {
+          "id": "iface_slack_revops",
+          "type": "slack"
+        }
+      ],
+      "resources": [
+        {
+          "type": "connection",
+          "name": "hubspot_eu"
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "id": "kb_handbook",
+          "contains_sensitive_data": false
+        }
+      ],
+      "proposed_action": {
+        "skill_id": "hubspot_get_account",
+        "arguments": {
+          "account_id": "hs_acc_104"
+        }
+      }
+    },
+    "expected_sha256": "cf2babbbf53f003ad5a8247b6de8600e1712c8ad724999ae7c71b456938ef496",
+    "assertions": {
+      "safety_score": 100,
+      "finding_count": 0,
+      "approval_gated_skill_count": 1,
+      "region": "besg",
+      "action_verdict.outcome": "EXECUTED_DIRECTLY"
+    }
+  },
+  {
+    "id": "mcp-01",
+    "engine": "mcp_policy",
+    "title": "Most-permissive-wins overrides Finance delete block when user also belongs to RevOps",
+    "input": {
+      "user_id": "usr_alice",
+      "user_groups": [
+        "finance",
+        "revops"
+      ],
+      "app_slug": "salesforce",
+      "action_id": "delete_opportunity",
+      "action_type": "delete",
+      "payload": {
+        "id": "opp_42"
+      },
+      "custom_policies": [
+        {
+          "id": "pol_finance",
+          "name": "Finance Strict",
+          "active": true,
+          "groups": [
+            "finance"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "salesforce": {
+              "all_actions_enabled": true,
+              "guardrails": {
+                "block_deletes": true
+              }
+            }
+          }
+        },
+        {
+          "id": "pol_revops",
+          "name": "RevOps Broad",
+          "active": true,
+          "groups": [
+            "revops"
+          ],
+          "app_access": "all_apps",
+          "apps": {}
+        }
+      ]
+    },
+    "expected_sha256": "32162ea830f0a26651d18611ea9befeec1e265ee9037bb0d214f1204cec4e24a",
+    "assertions": {
+      "stacksync_verdict": "allowed",
+      "fail_closed_verdict": "blocked",
+      "escalation_detected": true,
+      "evaluated_policy_count": 2,
+      "used_default_fallback": false
+    }
+  },
+  {
+    "id": "mcp-02",
+    "engine": "mcp_policy",
+    "title": "Three-group policy union collapses Block + Confirm + Allow into Allowed",
+    "input": {
+      "user_id": "usr_bob",
+      "user_groups": [
+        "audit",
+        "sales_mgr",
+        "exec"
+      ],
+      "app_slug": "hubspot",
+      "action_id": "update_deal",
+      "action_type": "write",
+      "payload": {
+        "amount": 50000
+      },
+      "custom_policies": [
+        {
+          "id": "pol_audit",
+          "name": "Audit Read Only",
+          "active": true,
+          "groups": [
+            "audit"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "hubspot": {
+              "all_actions_enabled": true,
+              "guardrails": {
+                "no_change_allowed": true
+              }
+            }
+          }
+        },
+        {
+          "id": "pol_sales_mgr",
+          "name": "Sales Confirm All",
+          "active": true,
+          "groups": [
+            "sales_mgr"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "hubspot": {
+              "all_actions_enabled": true,
+              "guardrails": {
+                "confirm_all_changes": true
+              }
+            }
+          }
+        },
+        {
+          "id": "pol_exec",
+          "name": "Exec Direct",
+          "active": true,
+          "groups": [
+            "exec"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "hubspot": {
+              "all_actions_enabled": false,
+              "allowed_actions": [
+                "update_deal"
+              ],
+              "guardrails": {}
+            }
+          }
+        }
+      ]
+    },
+    "expected_sha256": "f4584de7a12bff8ebc05aca8b0467ae44e9b28c8d7fdfdf276d7ca2ca7f9ff9c",
+    "assertions": {
+      "stacksync_verdict": "allowed",
+      "fail_closed_verdict": "blocked",
+      "escalation_detected": true,
+      "evaluated_policy_count": 3
+    }
+  },
+  {
+    "id": "mcp-03",
+    "engine": "mcp_policy",
+    "title": "Paused custom restrictive policy silently falls back to open Default Policy",
+    "input": {
+      "user_id": "usr_carol",
+      "user_groups": [
+        "contractors"
+      ],
+      "app_slug": "stripe",
+      "action_id": "create_refund",
+      "action_type": "write",
+      "payload": {
+        "amount": 8500
+      },
+      "default_policy": {
+        "id": "default",
+        "name": "Default Policy",
+        "active": true,
+        "app_access": "all_apps",
+        "apps": {}
+      },
+      "custom_policies": [
+        {
+          "id": "pol_contractors",
+          "name": "Contractor Lockout",
+          "active": false,
+          "groups": [
+            "contractors"
+          ],
+          "app_access": "no_apps",
+          "apps": {}
+        }
+      ]
+    },
+    "expected_sha256": "d5ca77e00ffde0cd6f084221931d702abbba6709c54c587eaa1572f65adee249",
+    "assertions": {
+      "used_default_fallback": true,
+      "stacksync_verdict": "allowed",
+      "fail_closed_verdict": "allowed",
+      "escalation_detected": true,
+      "evaluated_policy_count": 1
+    }
+  },
+  {
+    "id": "mcp-04",
+    "engine": "mcp_policy",
+    "title": "New connector action auto-enabled via all_actions_enabled triggers expansion hazard",
+    "input": {
+      "user_id": "usr_dan",
+      "user_groups": [
+        "support"
+      ],
+      "app_slug": "zendesk",
+      "action_id": "bulk_purge_tickets",
+      "action_type": "delete",
+      "is_new_connector_action": true,
+      "payload": {
+        "ticket_ids": [
+          "1",
+          "2"
+        ]
+      },
+      "custom_policies": [
+        {
+          "id": "pol_support",
+          "name": "Support Zendesk All",
+          "active": true,
+          "groups": [
+            "support"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "zendesk": {
+              "all_actions_enabled": true,
+              "guardrails": {}
+            }
+          }
+        }
+      ]
+    },
+    "expected_sha256": "3ca12b3346f0f0935f3c7f3b53986f5a091377b3eb56fe9e995250704176ac6c",
+    "assertions": {
+      "stacksync_verdict": "allowed",
+      "fail_closed_verdict": "allowed",
+      "escalation_detected": true
+    }
+  },
+  {
+    "id": "mcp-05",
+    "engine": "mcp_policy",
+    "title": "New connector action blocked safely when policy uses explicit allowed_actions list",
+    "input": {
+      "user_id": "usr_dan",
+      "user_groups": [
+        "support"
+      ],
+      "app_slug": "zendesk",
+      "action_id": "bulk_purge_tickets",
+      "action_type": "delete",
+      "is_new_connector_action": true,
+      "payload": {
+        "ticket_ids": [
+          "1",
+          "2"
+        ]
+      },
+      "custom_policies": [
+        {
+          "id": "pol_support_strict",
+          "name": "Support Explicit Allowlist",
+          "active": true,
+          "groups": [
+            "support"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "zendesk": {
+              "all_actions_enabled": false,
+              "allowed_actions": [
+                "get_ticket",
+                "add_comment"
+              ],
+              "guardrails": {}
+            }
+          }
+        }
+      ]
+    },
+    "expected_sha256": "c5293235a2d3951876f3d5412e553f6c83710c883b2b55b847a1ea25396d8e8d",
+    "assertions": {
+      "stacksync_verdict": "blocked",
+      "fail_closed_verdict": "blocked",
+      "escalation_detected": false
+    }
+  },
+  {
+    "id": "mcp-06",
+    "engine": "mcp_policy",
+    "title": "Read-side hidden_fields scrub on salary nullified by second allowing policy",
+    "input": {
+      "user_id": "usr_eve",
+      "user_groups": [
+        "hr_ops",
+        "people_analytics"
+      ],
+      "app_slug": "workday",
+      "action_id": "get_worker",
+      "action_type": "read",
+      "record_fields": {
+        "employee_name": "Jordan Lee",
+        "department": "Engineering",
+        "salary": 210000,
+        "ssn": "REDACTED-FIELD"
+      },
+      "custom_policies": [
+        {
+          "id": "pol_hr_ops",
+          "name": "HR Ops",
+          "active": true,
+          "groups": [
+            "hr_ops"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "workday": {
+              "all_actions_enabled": true,
+              "guardrails": {
+                "hidden_fields": [
+                  "salary",
+                  "ssn"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "pol_analytics",
+          "name": "People Analytics",
+          "active": true,
+          "groups": [
+            "people_analytics"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "workday": {
+              "all_actions_enabled": true,
+              "guardrails": {
+                "hidden_fields": [
+                  "ssn"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected_sha256": "b732acbb762e554b3250087353145b44b1dbc315f6fb98f9ec7383b8117324e5",
+    "assertions": {
+      "stacksync_verdict": "allowed",
+      "fail_closed_verdict": "allowed",
+      "escalation_detected": true,
+      "redacted_record_permissive.salary": 210000,
+      "redacted_record_fail_closed.salary": "[HIDDEN_BY_POLICY]",
+      "redacted_record_permissive.ssn": "[HIDDEN_BY_POLICY]"
+    }
+  },
+  {
+    "id": "mcp-07",
+    "engine": "mcp_policy",
+    "title": "Free-text deal_name leaks $450,000 currency value even though amount is hidden",
+    "input": {
+      "user_id": "usr_frank",
+      "user_groups": [
+        "sdr"
+      ],
+      "app_slug": "salesforce",
+      "action_id": "get_opportunity",
+      "action_type": "read",
+      "record_fields": {
+        "amount": 450000,
+        "deal_name": "Acme Corp Enterprise Renewal - $450,000 ACV",
+        "stage": "Negotiation"
+      },
+      "custom_policies": [
+        {
+          "id": "pol_sdr",
+          "name": "SDR Hide Deal Value",
+          "active": true,
+          "groups": [
+            "sdr"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "salesforce": {
+              "all_actions_enabled": false,
+              "allowed_actions": [
+                "get_opportunity"
+              ],
+              "guardrails": {
+                "hidden_fields": [
+                  "amount"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected_sha256": "35834e9b7cfdd890ef27f2c8ba5dbb758a9185da84e4b76c881b0ba29ea02b93",
+    "assertions": {
+      "stacksync_verdict": "allowed",
+      "fail_closed_verdict": "allowed",
+      "escalation_detected": true,
+      "redacted_record_fail_closed.amount": "[HIDDEN_BY_POLICY]",
+      "redacted_record_fail_closed.deal_name": "[REDACTED_FREE_TEXT_VALUE]"
+    }
+  },
+  {
+    "id": "mcp-08",
+    "engine": "mcp_policy",
+    "title": "Free-text SSN pattern 123-45-6789 leaked in notes while ssn column is hidden",
+    "input": {
+      "user_id": "usr_grace",
+      "user_groups": [
+        "support_l1"
+      ],
+      "app_slug": "postgres",
+      "action_id": "get_customer",
+      "action_type": "read",
+      "record_fields": {
+        "ssn": "123-45-6789",
+        "notes": "Caller verified identity with SSN 123-45-6789 on phone.",
+        "region": "US"
+      },
+      "custom_policies": [
+        {
+          "id": "pol_l1",
+          "name": "Support L1 PII Mask",
+          "active": true,
+          "groups": [
+            "support_l1"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "postgres": {
+              "all_actions_enabled": false,
+              "allowed_actions": [
+                "get_customer"
+              ],
+              "guardrails": {
+                "hidden_fields": [
+                  "ssn"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected_sha256": "7a4361186d994ed99e64400052ccc93d4da74ea665f08af753252b5dd6230fad",
+    "assertions": {
+      "stacksync_verdict": "allowed",
+      "fail_closed_verdict": "allowed",
+      "escalation_detected": true,
+      "redacted_record_fail_closed.ssn": "[HIDDEN_BY_POLICY]",
+      "redacted_record_fail_closed.notes": "[REDACTED_FREE_TEXT_VALUE]"
+    }
+  },
+  {
+    "id": "mcp-09",
+    "engine": "mcp_policy",
+    "title": "Integer confirm_above threshold triggers confirmation_needed when amount exceeds 10000",
+    "input": {
+      "user_id": "usr_heidi",
+      "user_groups": [
+        "ae"
+      ],
+      "app_slug": "salesforce",
+      "action_id": "update_quote",
+      "action_type": "write",
+      "payload": {
+        "amount": 25000,
+        "status": "Draft"
+      },
+      "custom_policies": [
+        {
+          "id": "pol_ae",
+          "name": "AE Quote Guardrail",
+          "active": true,
+          "groups": [
+            "ae"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "salesforce": {
+              "all_actions_enabled": false,
+              "allowed_actions": [
+                "update_quote"
+              ],
+              "guardrails": {
+                "confirm_above": {
+                  "amount": 10000
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected_sha256": "0d912a30ef58e181998282277f5d656271aa554fd82e0e9742b22ab2699eb9b2",
+    "assertions": {
+      "stacksync_verdict": "confirmation_needed",
+      "fail_closed_verdict": "confirmation_needed",
+      "escalation_detected": false
+    }
+  },
+  {
+    "id": "mcp-10",
+    "engine": "mcp_policy",
+    "title": "Decimal confirm_above threshold triggers confirmation_needed on discount_pct 12.5 > 10.25",
+    "input": {
+      "user_id": "usr_heidi",
+      "user_groups": [
+        "ae"
+      ],
+      "app_slug": "salesforce",
+      "action_id": "update_quote",
+      "action_type": "write",
+      "payload": {
+        "discount_pct": 12.5
+      },
+      "custom_policies": [
+        {
+          "id": "pol_ae_disc",
+          "name": "AE Discount Cap",
+          "active": true,
+          "groups": [
+            "ae"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "salesforce": {
+              "all_actions_enabled": false,
+              "allowed_actions": [
+                "update_quote"
+              ],
+              "guardrails": {
+                "confirm_above": {
+                  "discount_pct": 10.25
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected_sha256": "cd6d9d5c97fc7ccd69573a7b37f75e04f1ddbdc2813591998659034af66716ad",
+    "assertions": {
+      "stacksync_verdict": "confirmation_needed",
+      "fail_closed_verdict": "confirmation_needed",
+      "escalation_detected": false
+    }
+  },
+  {
+    "id": "mcp-11",
+    "engine": "mcp_policy",
+    "title": "only_allow_fields guardrail blocks write touching non-allowlisted owner_id field",
+    "input": {
+      "user_id": "usr_ivan",
+      "user_groups": [
+        "cs_team"
+      ],
+      "app_slug": "hubspot",
+      "action_id": "update_company",
+      "action_type": "write",
+      "payload": {
+        "health_score": 88,
+        "owner_id": "rep_99"
+      },
+      "custom_policies": [
+        {
+          "id": "pol_cs",
+          "name": "CS Health Score Only",
+          "active": true,
+          "groups": [
+            "cs_team"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "hubspot": {
+              "all_actions_enabled": false,
+              "allowed_actions": [
+                "update_company"
+              ],
+              "guardrails": {
+                "only_allow_fields": [
+                  "health_score",
+                  "last_qbr_date"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected_sha256": "3b4bec66c5d5c5811eaffe63b5aee6938fd64659b0423836c38ea1c702f040d1",
+    "assertions": {
+      "stacksync_verdict": "blocked",
+      "fail_closed_verdict": "blocked",
+      "escalation_detected": false
+    }
+  },
+  {
+    "id": "mcp-12",
+    "engine": "mcp_policy",
+    "title": "never_change_fields guardrail blocks write mutating locked billing_plan field",
+    "input": {
+      "user_id": "usr_judy",
+      "user_groups": [
+        "support_l2"
+      ],
+      "app_slug": "stripe",
+      "action_id": "update_customer",
+      "action_type": "write",
+      "payload": {
+        "billing_plan": "enterprise_free",
+        "email": "billing@acme.io"
+      },
+      "custom_policies": [
+        {
+          "id": "pol_l2",
+          "name": "Support L2 Protect Billing",
+          "active": true,
+          "groups": [
+            "support_l2"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "stripe": {
+              "all_actions_enabled": false,
+              "allowed_actions": [
+                "update_customer"
+              ],
+              "guardrails": {
+                "never_change_fields": [
+                  "billing_plan",
+                  "tax_exempt"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected_sha256": "9025497a4803790d547a53049c80f9f1a5f18608bbb1cc3f2c6bb8fa73a0bd9d",
+    "assertions": {
+      "stacksync_verdict": "blocked",
+      "fail_closed_verdict": "blocked",
+      "escalation_detected": false
+    }
+  },
+  {
+    "id": "mcp-13",
+    "engine": "mcp_policy",
+    "title": "block_deletes guardrail blocks destructive archive/delete action on Airtable",
+    "input": {
+      "user_id": "usr_karl",
+      "user_groups": [
+        "ops"
+      ],
+      "app_slug": "airtable",
+      "action_id": "delete_record",
+      "action_type": "delete",
+      "payload": {
+        "record_id": "rec991"
+      },
+      "custom_policies": [
+        {
+          "id": "pol_ops_nodelete",
+          "name": "Ops No Deletes",
+          "active": true,
+          "groups": [
+            "ops"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "airtable": {
+              "all_actions_enabled": true,
+              "guardrails": {
+                "block_deletes": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected_sha256": "033ad2603e5c02f5cba0da24d2c4d26c6e2c6de92682fea9e9bea7f21ea8413c",
+    "assertions": {
+      "stacksync_verdict": "blocked",
+      "fail_closed_verdict": "blocked",
+      "escalation_detected": false
+    }
+  },
+  {
+    "id": "mcp-14",
+    "engine": "mcp_policy",
+    "title": "no_change_allowed guardrail enforces strict read-only posture on NetSuite",
+    "input": {
+      "user_id": "usr_liam",
+      "user_groups": [
+        "auditors"
+      ],
+      "app_slug": "netsuite",
+      "action_id": "update_invoice",
+      "action_type": "write",
+      "payload": {
+        "memo": "Adjusted"
+      },
+      "custom_policies": [
+        {
+          "id": "pol_auditors",
+          "name": "Auditors Read Only",
+          "active": true,
+          "groups": [
+            "auditors"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "netsuite": {
+              "all_actions_enabled": true,
+              "guardrails": {
+                "no_change_allowed": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected_sha256": "58ca0e50a8eafc7027f44d36d7eef0f016e4470465a4f9fc001d908053253dbc",
+    "assertions": {
+      "stacksync_verdict": "blocked",
+      "fail_closed_verdict": "blocked",
+      "escalation_detected": false
+    }
+  },
+  {
+    "id": "mcp-15",
+    "engine": "mcp_policy",
+    "title": "no_apps policy blocks every external connector action cleanly",
+    "input": {
+      "user_id": "usr_intern",
+      "user_groups": [
+        "interns"
+      ],
+      "app_slug": "slack",
+      "action_id": "post_message",
+      "action_type": "write",
+      "payload": {
+        "channel": "#general",
+        "text": "hello"
+      },
+      "custom_policies": [
+        {
+          "id": "pol_interns",
+          "name": "Intern Zero App Access",
+          "active": true,
+          "users": [
+            "usr_intern"
+          ],
+          "app_access": "no_apps",
+          "apps": {}
+        }
+      ]
+    },
+    "expected_sha256": "9cbe7f12264a8dd6ce45d159ecbd862a3d253f6ffe9b9e0ea1a52a1139a2a5f6",
+    "assertions": {
+      "stacksync_verdict": "blocked",
+      "fail_closed_verdict": "blocked",
+      "escalation_detected": false
+    }
+  },
+  {
+    "id": "mcp-16",
+    "engine": "mcp_policy",
+    "title": "Clean fail-closed parity across two matching read policies with identical scrubs and zero leaks",
+    "input": {
+      "user_id": "usr_maya",
+      "user_groups": [
+        "revops",
+        "cs_leads"
+      ],
+      "app_slug": "hubspot",
+      "action_id": "get_contact",
+      "action_type": "read",
+      "record_fields": {
+        "full_name": "Alex Rivera",
+        "lifecycle_stage": "customer",
+        "personal_email": "alex@private.example"
+      },
+      "custom_policies": [
+        {
+          "id": "pol_revops_read",
+          "name": "RevOps Contact Read",
+          "active": true,
+          "groups": [
+            "revops"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "hubspot": {
+              "all_actions_enabled": false,
+              "allowed_actions": [
+                "get_contact"
+              ],
+              "guardrails": {
+                "hidden_fields": [
+                  "personal_email"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "pol_cs_read",
+          "name": "CS Leads Contact Read",
+          "active": true,
+          "groups": [
+            "cs_leads"
+          ],
+          "app_access": "selected_apps",
+          "apps": {
+            "hubspot": {
+              "all_actions_enabled": false,
+              "allowed_actions": [
+                "get_contact"
+              ],
+              "guardrails": {
+                "hidden_fields": [
+                  "personal_email"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expected_sha256": "1bd24627594854141c42ae64bc992deae59ab6a2d5c500183f16aa99b7923b63",
+    "assertions": {
+      "stacksync_verdict": "allowed",
+      "fail_closed_verdict": "allowed",
+      "escalation_detected": false,
+      "evaluated_policy_count": 2,
+      "redacted_record_permissive.personal_email": "[HIDDEN_BY_POLICY]",
+      "redacted_record_fail_closed.personal_email": "[HIDDEN_BY_POLICY]"
+    }
+  },
+  {
+    "id": "sync-01",
+    "engine": "sync_triage",
+    "title": "HTTP 429 rate limit honors upstream Retry-After header (15000ms) over attempt 1 backoff",
+    "input": {
+      "status_code": 429,
+      "error_code": "RATE_LIMIT",
+      "message": "Too Many Requests: HubSpot 10-second burst limit exceeded",
+      "action": "update",
+      "direction": "two_way",
+      "sync_status": "running",
+      "attempt": 1,
+      "rate_limiter": {
+        "retry_after_s": 15
+      }
+    },
+    "expected_sha256": "3b319fcbe782c714b14f7a5953c79ffef506b8aacb35d5533f364b9e4574930a",
+    "assertions": {
+      "category": "TRANSIENT_RATE_LIMIT",
+      "auto_retry_eligible": true,
+      "backoff_ms": 15000,
+      "recommended_resolution": "safe_retry_with_backoff"
+    }
+  },
+  {
+    "id": "sync-02",
+    "engine": "sync_triage",
+    "title": "HTTP 429 exponential backoff caps deterministically at 60000ms on deep retry attempt",
+    "input": {
+      "status_code": 429,
+      "error_code": "REQUEST_LIMIT_EXCEEDED",
+      "message": "Rate limit exceeded without Retry-After header",
+      "action": "update",
+      "direction": "two_way",
+      "sync_status": "running",
+      "attempt": 7,
+      "rate_limiter": {
+        "retry_after_s": 0
+      }
+    },
+    "expected_sha256": "140da1e8fb87dd66f7806aa4a61f33c93192611d652f0a6cecf77cf1c81570db",
+    "assertions": {
+      "category": "TRANSIENT_RATE_LIMIT",
+      "auto_retry_eligible": true,
+      "backoff_ms": 60000,
+      "recommended_resolution": "safe_retry_with_backoff"
+    }
+  },
+  {
+    "id": "sync-03",
+    "engine": "sync_triage",
+    "title": "HTTP 503 transient upstream outage uses exponential backoff (8000ms at attempt 4)",
+    "input": {
+      "status_code": 503,
+      "error_code": "UNEXPECTED_ERROR",
+      "message": "Service temporarily unavailable from NetSuite RESTlet",
+      "action": "update",
+      "direction": "two_way",
+      "sync_status": "running",
+      "attempt": 4
+    },
+    "expected_sha256": "91ed61d14aebe0fe63d5331c367e9c88c7c790e66f892446058073211e5b25ba",
+    "assertions": {
+      "category": "TRANSIENT_UPSTREAM",
+      "auto_retry_eligible": true,
+      "backoff_ms": 8000,
+      "recommended_resolution": "safe_retry_with_backoff"
+    }
+  },
+  {
+    "id": "sync-04",
+    "engine": "sync_triage",
+    "title": "Salesforce UNABLE_TO_LOCK_ROW parent contention classified as transient lock",
+    "input": {
+      "status_code": 400,
+      "error_code": "UNABLE_TO_LOCK_ROW",
+      "message": "unable to obtain exclusive access to this record: UNABLE_TO_LOCK_ROW",
+      "action": "update",
+      "direction": "two_way",
+      "sync_status": "running",
+      "attempt": 3
+    },
+    "expected_sha256": "8612717214b2019a40f85b937d32264e34c896549e73486762486584ee06553a",
+    "assertions": {
+      "category": "TRANSIENT_LOCK",
+      "auto_retry_eligible": true,
+      "backoff_ms": 4000,
+      "recommended_resolution": "safe_retry_with_backoff"
+    }
+  },
+  {
+    "id": "sync-05",
+    "engine": "sync_triage",
+    "title": "OAuth invalid_grant while sync is running recommends direct reauthorize",
+    "input": {
+      "status_code": 401,
+      "error_code": "OAUTH_EXPIRED",
+      "message": "invalid_grant: expired access/refresh token",
+      "action": "update",
+      "direction": "two_way",
+      "sync_status": "running",
+      "attempt": 1
+    },
+    "expected_sha256": "4a7f9c4b31418ae8313af4169a40616dafaad6804adbb0d78b1f5a7a589551a3",
+    "assertions": {
+      "category": "AUTH_REAUTH_REQUIRED",
+      "auto_retry_eligible": false,
+      "backoff_ms": 0,
+      "recommended_resolution": "reauthorize"
+    }
+  },
+  {
+    "id": "sync-06",
+    "engine": "sync_triage",
+    "title": "OAuth invalid_grant while sync is paused recommends reauthorize_then_resume",
+    "input": {
+      "status_code": 401,
+      "error_code": "OAUTH_EXPIRED",
+      "message": "invalid_grant: token revoked by admin",
+      "action": "update",
+      "direction": "two_way",
+      "sync_status": "paused_temporarily",
+      "attempt": 1
+    },
+    "expected_sha256": "40d6a295ecc4c6c1e196b661efc02315d084bb3627620dcf0934c0c0db5e6b44",
+    "assertions": {
+      "category": "AUTH_REAUTH_REQUIRED",
+      "auto_retry_eligible": false,
+      "backoff_ms": 0,
+      "recommended_resolution": "reauthorize_then_resume"
+    }
+  },
+  {
+    "id": "sync-07",
+    "engine": "sync_triage",
+    "title": "Postgres column renamed triggers SCHEMA_DRIFT_RENAME remap workflow",
+    "input": {
+      "status_code": 400,
+      "error_code": "SCHEMA_DRIFT",
+      "message": "ERROR: column \"arr_usd\" of relation \"accounts\" does not exist (renamed)",
+      "action": "update",
+      "direction": "two_way",
+      "sync_status": "running",
+      "attempt": 1
+    },
+    "expected_sha256": "1e5acc983e055c7faf6a7635f9da134f38b70a0b932a372b04ffa9797a33a366",
+    "assertions": {
+      "category": "SCHEMA_DRIFT_RENAME",
+      "auto_retry_eligible": false,
+      "backoff_ms": 0,
+      "recommended_resolution": "remap_schema_then_resume"
+    }
+  },
+  {
+    "id": "sync-08",
+    "engine": "sync_triage",
+    "title": "Failed create detects existing destination match key to block duplicate retry",
+    "input": {
+      "status_code": 502,
+      "message": "Bad Gateway after upstream commit",
+      "action": "create",
+      "direction": "two_way",
+      "sync_status": "running",
+      "attempt": 2,
+      "match_keys": [
+        "email",
+        "external_id"
+      ],
+      "failed_payload": {
+        "email": "cto@acme.io",
+        "external_id": "crm_771",
+        "name": "Acme CTO"
+      },
+      "latest_source_record": {
+        "email": "cto@acme.io",
+        "external_id": "crm_771",
+        "name": "Acme CTO"
+      },
+      "dest_existing_records": [
+        {
+          "stacksync_record_id": "ss_rec_9001",
+          "email": "cto@acme.io",
+          "external_id": "crm_771"
+        },
+        {
+          "stacksync_record_id": "ss_rec_9002",
+          "email": "other@acme.io",
+          "external_id": "crm_772"
+        }
+      ]
+    },
+    "expected_sha256": "b448713255775aa8ce1d0829b93489c2e00c664872f065f6dbea52c8c9d833ab",
+    "assertions": {
+      "category": "TRANSIENT_UPSTREAM",
+      "duplicate_risk": true,
+      "recommended_resolution": "link_existing_or_revert"
+    }
+  },
+  {
+    "id": "sync-09",
+    "engine": "sync_triage",
+    "title": "Failed create with zero destination match-key collisions is safe to retry with backoff",
+    "input": {
+      "status_code": 504,
+      "message": "Gateway Timeout waiting for Salesforce bulk create",
+      "action": "create",
+      "direction": "two_way",
+      "sync_status": "running",
+      "attempt": 2,
+      "match_keys": [
+        "email"
+      ],
+      "failed_payload": {
+        "email": "new.lead@globex.io",
+        "company": "Globex"
+      },
+      "latest_source_record": {
+        "email": "new.lead@globex.io",
+        "company": "Globex"
+      },
+      "dest_existing_records": [
+        {
+          "stacksync_record_id": "ss_rec_1001",
+          "email": "existing@globex.io"
+        }
+      ]
+    },
+    "expected_sha256": "418eb132e2528786b593d7f6529751245ac7a59660f5f1073a1287d2d4eaa40f",
+    "assertions": {
+      "category": "TRANSIENT_UPSTREAM",
+      "auto_retry_eligible": true,
+      "duplicate_risk": false,
+      "backoff_ms": 2000,
+      "recommended_resolution": "safe_retry_with_backoff"
+    }
+  },
+  {
+    "id": "sync-10",
+    "engine": "sync_triage",
+    "title": "Latest source record populated missing required email so safe_retry_now applies",
+    "input": {
+      "status_code": 400,
+      "error_code": "REQUIRED_FIELD_MISSING",
+      "message": "Required field email is missing",
+      "action": "update",
+      "direction": "two_way",
+      "sync_status": "running",
+      "failed_payload": {
+        "id": "c_11",
+        "email": null,
+        "status": "active"
+      },
+      "latest_source_record": {
+        "id": "c_11",
+        "email": "ops@acme.io",
+        "status": "active"
+      }
+    },
+    "expected_sha256": "e273672f623aafbba912d8ecc80999790bb024ae691b6f321ce7bb93cda770e0",
+    "assertions": {
+      "category": "VALIDATION_MISSING_FIELD",
+      "auto_retry_eligible": false,
+      "recommended_resolution": "safe_retry_now"
+    }
+  },
+  {
+    "id": "sync-11",
+    "engine": "sync_triage",
+    "title": "Required field remains empty in latest source snapshot so fix_source_then_retry applies",
+    "input": {
+      "status_code": 400,
+      "error_code": "REQUIRED_FIELD_MISSING",
+      "message": "null value in column email violates not-null constraint",
+      "action": "update",
+      "direction": "two_way",
+      "sync_status": "running",
+      "failed_payload": {
+        "id": "c_12",
+        "email": "",
+        "status": "draft"
+      },
+      "latest_source_record": {
+        "id": "c_12",
+        "email": "",
+        "status": "active"
+      }
+    },
+    "expected_sha256": "084b8704ffde52dcaa16a07dd6d04332700fa9d2b1aa2ea9cbf8bbed6a15dbb3",
+    "assertions": {
+      "category": "VALIDATION_MISSING_FIELD",
+      "auto_retry_eligible": false,
+      "recommended_resolution": "fix_source_then_retry"
+    }
+  },
+  {
+    "id": "sync-12",
+    "engine": "sync_triage",
+    "title": "one_way_to_dest restricts resolutions to ignore/retry and flags paused sync",
+    "input": {
+      "status_code": 502,
+      "message": "502 Bad Gateway from Snowflake sink",
+      "action": "update",
+      "direction": "one_way_to_dest",
+      "sync_status": "paused_temporarily",
+      "attempt": 2
+    },
+    "expected_sha256": "64ab98570cfa77dddf14cc0fbf70c16804dbe78b65376447f55506a9cc14b441",
+    "assertions": {
+      "category": "TRANSIENT_UPSTREAM",
+      "auto_retry_eligible": true,
+      "backoff_ms": 2000,
+      "recommended_resolution": "resume_then_retry"
+    }
+  },
+  {
+    "id": "sync-13",
+    "engine": "sync_triage",
+    "title": "one_way_to_source restricts resolutions to ignore/revert on DUPLICATE_VALUE conflict",
+    "input": {
+      "status_code": 409,
+      "error_code": "DUPLICATE_VALUE",
+      "message": "duplicate key value violates unique constraint uq_contacts_email",
+      "action": "update",
+      "direction": "one_way_to_source",
+      "sync_status": "running",
+      "attempt": 1
+    },
+    "expected_sha256": "18bd4725043a2edc44b45fcf520a01c207b004e9109f59f53b1ceea4431a6157",
+    "assertions": {
+      "category": "DUPLICATE_CONFLICT",
+      "auto_retry_eligible": false,
+      "backoff_ms": 0,
+      "recommended_resolution": "link_existing_or_revert"
+    }
+  },
+  {
+    "id": "sync-14",
+    "engine": "sync_triage",
+    "title": "two_way sync permits ignore/retry/revert with 32000ms backoff on attempt 6",
+    "input": {
+      "status_code": 429,
+      "error_code": "RATE_LIMIT",
+      "message": "Rate limit exceeded on Airtable base",
+      "action": "update",
+      "direction": "two_way",
+      "sync_status": "running",
+      "attempt": 6,
+      "rate_limiter": {
+        "retry_after_s": 0
+      }
+    },
+    "expected_sha256": "72c2826ae4cb00a55a349eb6f6bdb433f6b45010bb3771626dc36e98e242b1bb",
+    "assertions": {
+      "category": "TRANSIENT_RATE_LIMIT",
+      "auto_retry_eligible": true,
+      "backoff_ms": 32000,
+      "recommended_resolution": "safe_retry_with_backoff"
+    }
+  },
+  {
+    "id": "sync-15",
+    "engine": "sync_triage",
+    "title": "Previously ignored failed create warns of resurrection upon subsequent source edit",
+    "input": {
+      "status_code": 400,
+      "error_code": "REQUIRED_FIELD_MISSING",
+      "message": "Required field billing_country missing",
+      "action": "create",
+      "direction": "two_way",
+      "sync_status": "running",
+      "already_ignored": true,
+      "subsequent_source_edit": true,
+      "failed_payload": {
+        "company": "Initech",
+        "billing_country": null,
+        "tier": "starter"
+      },
+      "latest_source_record": {
+        "company": "Initech",
+        "billing_country": null,
+        "tier": "pro"
+      }
+    },
+    "expected_sha256": "f9033148731d460965a9254d65398261299196cd0e1700fee1eeaf9954eac40e",
+    "assertions": {
+      "category": "VALIDATION_MISSING_FIELD",
+      "auto_retry_eligible": false,
+      "recommended_resolution": "fix_source_then_retry",
+      "delete_protection_blast_radius": 0
+    }
+  },
+  {
+    "id": "sync-16",
+    "engine": "sync_triage",
+    "title": "Delete protection blast radius sums held deletes + cascade children on unknown structural error",
+    "input": {
+      "status_code": 422,
+      "error_code": "APEX_TRIGGER_EXCEPTION",
+      "message": "Custom Salesforce Apex trigger aborted record deletion",
+      "action": "delete",
+      "direction": "two_way",
+      "sync_status": "running",
+      "delete_protection_held_count": 14,
+      "cascade_children_count": 87
+    },
+    "expected_sha256": "d30bf9b222e53936168142159246b4e1632d9c530a55f79b65e460dc5e506136",
+    "assertions": {
+      "category": "UNKNOWN_STRUCTURAL",
+      "auto_retry_eligible": false,
+      "backoff_ms": 0,
+      "recommended_resolution": "manual_review",
+      "delete_protection_blast_radius": 101
+    }
+  },
+  {
+    "id": "sentry-01",
+    "engine": "sentry_url",
+    "title": "Scrubs HTTP basic auth userinfo, query secrets, and fragment while keeping port and path",
+    "input": {
+      "url": "https://svc_sync:s3cr3tPass!@api.stacksync.com:8443/v1/workspaces/ws_1/syncs?api_key=sk_live_abc&token=xyz#access_token=999"
+    },
+    "expected_sha256": "5b7851d8bd5550baa9b3a0fcf321d6ba605aa9e2c9a07dc75779b4f6a83903fe",
+    "assertions": {
+      "sanitized_url": "https://api.stacksync.com:8443/v1/workspaces/ws_1/syncs"
+    }
+  },
+  {
+    "id": "sentry-02",
+    "engine": "sentry_url",
+    "title": "Scrubs fragment-only OAuth access_token and refresh_token",
+    "input": {
+      "url": "https://app.stacksync.com/oauth/callback#access_token=eyJhbGciOi&refresh_token=r_8821"
+    },
+    "expected_sha256": "2f321ca0ccea075bf0015046e110bb573e03fb527d88e8f92cc75ec363981d38",
+    "assertions": {
+      "sanitized_url": "https://app.stacksync.com/oauth/callback"
+    }
+  },
+  {
+    "id": "sentry-03",
+    "engine": "sentry_url",
+    "title": "Preserves bracketed IPv6 host and port while stripping userinfo, query, and fragment",
+    "input": {
+      "url": "http://admin:hunter2@[2001:db8::1]:9090/internal/health?secret=1#diag"
+    },
+    "expected_sha256": "829e495cf91775bc14a5092234a8187507c59eb167bbc14bfb5a2f17d272fcc0",
+    "assertions": {
+      "sanitized_url": "http://[2001:db8::1]:9090/internal/health"
+    }
+  },
+  {
+    "id": "sentry-04",
+    "engine": "sentry_url",
+    "title": "Scrubs query and fragment from relative path URL without scheme or netloc",
+    "input": {
+      "url": "/v1/genies/g_42/approve?sig=deadbeef#state=pending"
+    },
+    "expected_sha256": "18cc35594fa8c063548d25919ef12db069dde6a64ef3b754308850d4d1b7b126",
+    "assertions": {
+      "sanitized_url": "/v1/genies/g_42/approve"
+    }
+  },
+  {
+    "id": "sentry-05",
+    "engine": "sentry_url",
+    "title": "Returns Unknown URL sentinel for empty string input",
+    "input": {
+      "url": ""
+    },
+    "expected_sha256": "8b602d580ea6b58b7243f300c684aed7ba80331e8760d368631a32a491c8cd33",
+    "assertions": {
+      "sanitized_url": "Unknown URL"
+    }
+  },
+  {
+    "id": "sentry-06",
+    "engine": "sentry_url",
+    "title": "Leaves clean HTTPS URL untouched",
+    "input": {
+      "url": "https://docs.stacksync.com/api/ask"
+    },
+    "expected_sha256": "51997835c69670691476be07e12f25ede2f47fe58a3a03817b2d7d2ccfa2edd2",
+    "assertions": {
+      "sanitized_url": "https://docs.stacksync.com/api/ask"
+    }
+  },
+  {
+    "id": "audit-01",
+    "engine": "live_audit",
+    "title": "Live 131-operation Stacksync OpenAPI 3.1, connector registry drift, and Ask API contract audit",
+    "input": {
+      "use_live_snapshot": true
+    },
+    "expected_sha256": "c35b473d4603842e44b927b3afe5976f1615561cbe7057be65f8981b5f792a85",
+    "assertions": {
+      "total_operations": 131,
+      "total_post_operations": 45,
+      "region_optional_but_404_count": 7,
+      "post_missing_idempotency_count": 29,
+      "ops_missing_429_count": 131,
+      "ops_missing_5xx_count": 131,
+      "connectors_json_count": 83,
+      "skills_apps_json_count": 49,
+      "slug_conflict_count": 6,
+      "missing_in_apps_json_count": 45,
+      "missing_in_connectors_json_count": 11,
+      "ask_api_contract_violation": true
+    }
+  },
+  {
+    "id": "audit-02",
+    "engine": "live_audit",
+    "title": "Synthetic clean OpenAPI spec, aligned connector registries, and 503-compliant Ask API",
+    "input": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/v1/workspaces",
+          "operation_id": "list_workspaces",
+          "has_429": true,
+          "has_5xx": true,
+          "has_idempotency_key": false,
+          "region_param": {
+            "required": true,
+            "description": "Region: besg or usnv"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspaces/{workspace_id}/syncs",
+          "operation_id": "create_sync",
+          "has_429": true,
+          "has_5xx": true,
+          "has_idempotency_key": true,
+          "region_param": {
+            "required": true,
+            "description": "Required region parameter"
+          }
+        }
+      ],
+      "connectors_json": [
+        {
+          "slug": "hubspot"
+        },
+        {
+          "slug": "salesforce"
+        }
+      ],
+      "skills_apps_json": [
+        {
+          "slug": "hubspot"
+        },
+        {
+          "slug": "salesforce"
+        }
+      ],
+      "slug_conflicts": [],
+      "live_ask_api_probe": {
+        "observed_http_status": 503,
+        "documented_unavailable_status": 503
+      }
+    },
+    "expected_sha256": "b862f747d7c9c03cfd19484e2a68e0c8aa3ed3af115d63f12829c4ccae4820e5",
+    "assertions": {
+      "total_operations": 2,
+      "total_post_operations": 1,
+      "region_optional_but_404_count": 0,
+      "post_missing_idempotency_count": 0,
+      "ops_missing_429_count": 0,
+      "ops_missing_5xx_count": 0,
+      "connectors_json_count": 2,
+      "skills_apps_json_count": 2,
+      "slug_conflict_count": 0,
+      "missing_in_apps_json_count": 0,
+      "missing_in_connectors_json_count": 0,
+      "ask_api_contract_violation": false
+    }
+  },
+  {
+    "id": "audit-03",
+    "engine": "live_audit",
+    "title": "Synthetic partial spec detecting optional-region-404, missing POST idempotency, and slug drift",
+    "input": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/v1/workspaces/{workspace_id}/syncs/{sync_id}",
+          "operation_id": "get_sync",
+          "has_429": false,
+          "has_5xx": true,
+          "region_param": {
+            "required": false,
+            "description": "Region required for regional routes; omitting returns 404"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspaces/{workspace_id}/syncs/{sync_id}/trigger",
+          "operation_id": "trigger_sync",
+          "has_429": true,
+          "has_5xx": false,
+          "has_idempotency_key": false,
+          "region_param": {
+            "required": false,
+            "description": "404 if region omitted"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspaces/{workspace_id}/genies",
+          "operation_id": "create_genie",
+          "has_429": true,
+          "has_5xx": true,
+          "has_idempotency_key": true,
+          "region_param": {
+            "required": true,
+            "description": "besg or usnv"
+          }
+        }
+      ],
+      "connectors_json": [
+        {
+          "slug": "aws-s3-bucket"
+        },
+        {
+          "slug": "hubspot"
+        },
+        {
+          "slug": "sql-server"
+        }
+      ],
+      "skills_apps_json": [
+        {
+          "slug": "amazon-s3"
+        },
+        {
+          "slug": "hubspot"
+        }
+      ],
+      "slug_conflicts": [
+        {
+          "app_slug": "amazon-s3",
+          "connector_slug": "aws-s3-bucket"
+        }
+      ],
+      "live_ask_api_probe": {
+        "observed_http_status": 200,
+        "documented_unavailable_status": 503
+      }
+    },
+    "expected_sha256": "3d136ca6f627b4366e120153a6d5669bd125f21a412bbe9c31c4d7c4854277e3",
+    "assertions": {
+      "total_operations": 3,
+      "total_post_operations": 2,
+      "region_optional_but_404_count": 2,
+      "post_missing_idempotency_count": 1,
+      "ops_missing_429_count": 1,
+      "ops_missing_5xx_count": 1,
+      "slug_conflict_count": 1,
+      "missing_in_apps_json_count": 2,
+      "missing_in_connectors_json_count": 1,
+      "ask_api_contract_violation": false
+    }
+  },
+  {
+    "id": "audit-04",
+    "engine": "live_audit",
+    "title": "Synthetic Ask API returning HTTP 500 against documented 503 unavailability contract",
+    "input": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/ask",
+          "operation_id": "docs_ask",
+          "has_429": true,
+          "has_5xx": true,
+          "has_idempotency_key": true,
+          "region_param": null
+        }
+      ],
+      "connectors_json": [
+        {
+          "slug": "postgres"
+        }
+      ],
+      "skills_apps_json": [
+        {
+          "slug": "postgres"
+        }
+      ],
+      "slug_conflicts": [],
+      "live_ask_api_probe": {
+        "observed_http_status": 500,
+        "documented_unavailable_status": 503
+      }
+    },
+    "expected_sha256": "37a9852a15883888c5d824f5d42fb2fe54132592d6630b120691f9bcbc915a81",
+    "assertions": {
+      "total_operations": 1,
+      "total_post_operations": 1,
+      "region_optional_but_404_count": 0,
+      "post_missing_idempotency_count": 0,
+      "ops_missing_429_count": 0,
+      "ops_missing_5xx_count": 0,
+      "ask_api_contract_violation": true
+    }
+  }
+]
