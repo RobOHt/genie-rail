@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   CheckCircle2,
   GitBranch,
+  ListChecks,
   Radar,
   RefreshCw,
   Shield,
@@ -25,13 +26,21 @@ import {
 import rawLiveAuditData from './data/liveAuditData.json';
 import rawEvalCases from './data/evalCases.json';
 import { GENIE_PRESETS, MCP_PRESETS, SYNC_PRESETS } from './data/scenarios';
+import { FieldRulesTab } from './components/FieldRulesTab';
 import { GenieGuardrailsTab } from './components/GenieGuardrailsTab';
 import { McpPolicyTab } from './components/McpPolicyTab';
 import { SyncTriageTab } from './components/SyncTriageTab';
 import { LiveAuditTab } from './components/LiveAuditTab';
 import { ParityEvalsTab } from './components/ParityEvalsTab';
 
-type TabId = 'genie' | 'mcp' | 'sync' | 'audit' | 'evals';
+const TAB_IDS = ['genie', 'fields', 'mcp', 'sync', 'audit', 'evals'] as const;
+type TabId = (typeof TAB_IDS)[number];
+
+/** ?view=fields opens that tab directly, so a link can point at one view. */
+function tabFromUrl(): TabId {
+  const view = new URLSearchParams(window.location.search).get('view');
+  return TAB_IDS.find((id) => id === view) ?? 'genie';
+}
 
 const liveAuditData = rawLiveAuditData as unknown as LiveAuditSnapshot;
 const evalBundle = normalizeEvalBundle(rawEvalCases);
@@ -42,7 +51,14 @@ function clone<T>(val: T): T {
 }
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<TabId>('genie');
+  const [activeTab, setActiveTab] = useState<TabId>(tabFromUrl);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (activeTab === 'genie') url.searchParams.delete('view');
+    else url.searchParams.set('view', activeTab);
+    window.history.replaceState(null, '', url);
+  }, [activeTab]);
 
   // Tab 1 state: Genie Guardrails
   const [geniePresetId, setGeniePresetId] = useState(GENIE_PRESETS[0].id);
@@ -105,8 +121,13 @@ export function App() {
     {
       id: 'genie',
       label: 'Genie Guardrails',
-      badge: `${genieResult.safety_score}/100`,
+      badge: `${genieResult.finding_count} findings`,
       icon: Shield,
+    },
+    {
+      id: 'fields',
+      label: 'Field Rules',
+      icon: ListChecks,
     },
     {
       id: 'mcp',
@@ -225,6 +246,7 @@ export function App() {
       {/* Main Content Container */}
       <main className="flex-1 max-w-[1520px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
         {/* Live 4-KPI Telemetry Bar computed directly from the engine */}
+        {activeTab !== 'fields' && (
         <section
           aria-label="Live Engine Verification Metrics"
           className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5"
@@ -317,6 +339,7 @@ export function App() {
             </div>
           </div>
         </section>
+        )}
 
         {/* Active Tab Panel */}
         <div role="tabpanel" id={`panel-${activeTab}`} aria-labelledby={`tab-${activeTab}`}>
@@ -329,6 +352,8 @@ export function App() {
               onUpdatePayload={setGeniePayload}
             />
           )}
+
+          {activeTab === 'fields' && <FieldRulesTab />}
 
           {activeTab === 'mcp' && (
             <McpPolicyTab

@@ -325,7 +325,7 @@ export function GenieGuardrailsTab({
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">{preset.summary}</p>
-              <div className="text-[11px] font-mono text-slate-500 mt-2 truncate">{preset.sourceDoc}</div>
+              <div className="text-[11px] font-mono text-slate-500 mt-2 truncate">Compare with {preset.sourceDoc}</div>
             </button>
           );
         })}

@@ -32,7 +32,9 @@ export interface SyncPreset {
 }
 
 // ---------------------------------------------------------------------------
-// 3 Genie SOP Presets (from docs.stacksync.com/ai-agents/examples/*)
+// 3 stress setups, each named after a Stacksync example. They are NOT the documented setups:
+// tools the examples turn off are on here, and credentials are added to the resources.
+// src/data/documentedGenies.ts holds the examples as documented.
 // ---------------------------------------------------------------------------
 
 export const GENIE_PRESETS: GeniePreset[] = [
@@ -41,7 +43,7 @@ export const GENIE_PRESETS: GeniePreset[] = [
     label: 'Order Credit Review',
     badge: 'NetSuite + Salesforce + Credit KB',
     summary:
-      'Reviews incoming NetSuite orders against Salesforce account tier & Credit Policy KB, then places credit holds or approves releases with human approval.',
+      'Stress setup. All six built-in tools are on, as on a new Genie, with NetSuite and Salesforce credentials in its resources. The documented example turns Browser sessions, API calls and Web search off.',
     sourceDoc: 'docs.stacksync.com/ai-agents/examples/order-credit-review',
     payload: {
       name: 'order-credit-review-genie',
@@ -134,7 +136,7 @@ export const GENIE_PRESETS: GeniePreset[] = [
     label: 'Month-End Reconciliation',
     badge: 'Salesforce Bookings -> NetSuite JEs',
     summary:
-      'Reconciles closed-won Salesforce bookings against NetSuite deferred revenue schedules and drafts Journal Entries for controller sign-off.',
+      'Stress setup. API calls, Tasks and Web search are on, with credentials in its resources. The documented example turns all three off, along with Browser sessions.',
     sourceDoc: 'docs.stacksync.com/ai-agents/examples/month-end-reconciliation',
     payload: {
       name: 'month-end-recon-genie',
@@ -218,7 +220,7 @@ export const GENIE_PRESETS: GeniePreset[] = [
     label: 'Escalation Triage',
     badge: 'Zendesk P1 + Slack + PagerDuty',
     summary:
-      'Triages incoming Zendesk Priority-1 customer outages, correlates recent deploy logs, notifies Slack #incident-bridge, and pages on-call via PagerDuty.',
+      'Stress setup with a PagerDuty page that is my addition. The documented example has no PagerDuty, and turns Browser sessions, API calls, Code execution and Web search off.',
     sourceDoc: 'docs.stacksync.com/ai-agents/examples/escalation-triage',
     payload: {
       name: 'p1-escalation-triage-genie',

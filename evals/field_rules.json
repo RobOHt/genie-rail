@@ -1,0 +1,19 @@
+{
+  "about": "Shared cases for python/field_rule.py and src/engine/fieldRule.ts. Expected results are written by hand.",
+  "cases": [
+    { "name": "no rule and approval off runs anything", "fields": ["tags", "priority"], "approval": "off", "only_these_can_change": null, "expected": { "outcome": "runs", "outside": [] } },
+    { "name": "no rule and approval on waits", "fields": ["tags", "priority"], "approval": "on", "only_these_can_change": null, "expected": { "outcome": "waits", "outside": [] } },
+    { "name": "every field in the rule runs", "fields": ["tags", "group_id"], "approval": "off", "only_these_can_change": ["tags", "group_id"], "expected": { "outcome": "runs", "outside": [] } },
+    { "name": "a subset of the rule runs", "fields": ["tags"], "approval": "off", "only_these_can_change": ["tags", "group_id"], "expected": { "outcome": "runs", "outside": [] } },
+    { "name": "one field outside the rule blocks the whole write", "fields": ["tags", "priority"], "approval": "off", "only_these_can_change": ["tags", "group_id"], "expected": { "outcome": "blocked", "outside": ["priority"] } },
+    { "name": "every outside field is named, in the order written", "fields": ["status", "tags", "assignee_id"], "approval": "off", "only_these_can_change": ["tags", "group_id"], "expected": { "outcome": "blocked", "outside": ["status", "assignee_id"] } },
+    { "name": "blocked beats approval", "fields": ["priority"], "approval": "on", "only_these_can_change": ["tags"], "expected": { "outcome": "blocked", "outside": ["priority"] } },
+    { "name": "inside the rule still waits when approval is on", "fields": ["tags"], "approval": "on", "only_these_can_change": ["tags"], "expected": { "outcome": "waits", "outside": [] } },
+    { "name": "another case is still the same field", "fields": ["credit_status__C"], "approval": "off", "only_these_can_change": ["Credit_Status__c"], "expected": { "outcome": "runs", "outside": [] } },
+    { "name": "spaces around a name are ignored", "fields": [" tags "], "approval": "off", "only_these_can_change": ["tags"], "expected": { "outcome": "runs", "outside": [] } },
+    { "name": "a longer name is a different field", "fields": ["Credit_Status_Override__c"], "approval": "off", "only_these_can_change": ["Credit_Status__c"], "expected": { "outcome": "blocked", "outside": ["Credit_Status_Override__c"] } },
+    { "name": "an empty rule allows no change", "fields": ["tags"], "approval": "off", "only_these_can_change": [], "expected": { "outcome": "blocked", "outside": ["tags"] } },
+    { "name": "an empty field name is outside the rule", "fields": [""], "approval": "off", "only_these_can_change": ["tags"], "expected": { "outcome": "blocked", "outside": [""] } },
+    { "name": "a write with no fields has nothing to block", "fields": [], "approval": "off", "only_these_can_change": ["tags"], "expected": { "outcome": "runs", "outside": [] } }
+  ]
+}
