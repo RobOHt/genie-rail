@@ -6,7 +6,7 @@ GenieRail is a full-stack verification workbench, deterministic policy/sync engi
 
 ![GenieRail Live UAT — Genie Guardrails & Approvals](docs/uat/01-genie-guardrails.png)
 
-## Field Rules: a missing guardrail for Genies
+## Field Rules: the gateway's guardrail, for Genies
 
 **Open it directly:** https://roboht.github.io/genie-rail/?view=fields
 

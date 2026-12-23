@@ -124,7 +124,7 @@ export function FieldRulesTab() {
       decision: current.today,
       strays: current.outside.length > 0,
       text: current.outside.length
-        ? `Goes through if the connection's user can edit ${outside}. The instructions say no, and nothing else checks.`
+        ? `If the model sends this, it goes through as long as the connection's user can edit ${outside}. Only the instructions say no.`
         : 'Goes through. This write stays inside the instructions.',
     },
     {
@@ -198,8 +198,8 @@ export function FieldRulesTab() {
         </blockquote>
 
         <p className="text-sm font-semibold text-slate-100 mt-5" data-testid="field-rule-summary">
-          As documented, all {rows.length} writes would run, including the {strays} the instructions forbid. With the
-          rule, {rows.length - strays} run and {strays} are blocked.
+          Set up as documented, all {rows.length} go through if the model sends them, including the {strays} the
+          instructions forbid. With the rule, {rows.length - strays} run and {strays} are blocked.
         </p>
 
         <div className="mt-3 space-y-2">
