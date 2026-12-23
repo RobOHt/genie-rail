@@ -6,6 +6,20 @@ GenieRail is a full-stack verification workbench, deterministic policy/sync engi
 
 ![GenieRail Live UAT — Genie Guardrails & Approvals](docs/uat/01-genie-guardrails.png)
 
+## Field Rules: a missing guardrail for Genies
+
+**Open it directly:** https://roboht.github.io/genie-rail/?view=fields
+
+![Field rules on the Escalation triage example](docs/uat/06-field-rules.png)
+
+Stacksync's MCP Gateway can turn a guardrail into an enforced [Only these can change](https://docs.stacksync.com/mcp/gateway-policies) rule. A Genie skill has on, off and approval, so two of the published Genie examples keep their field limit in the instructions, and the [Escalation triage](https://docs.stacksync.com/ai-agents/examples/escalation-triage) page says plainly that Update Records "can change any ticket field the Zendesk connection's user can".
+
+This view loads those two examples as documented and puts the same writes through approval off, Require approval, and the gateway's rule. The rule lets the documented runs through on their own and blocks the writes the instructions forbid, before Zendesk or Salesforce is called.
+
+- The check is [`python/field_rule.py`](python/field_rule.py), with the same logic in [`src/engine/fieldRule.ts`](src/engine/fieldRule.ts) for the page. Both are tested on [`evals/field_rules.json`](evals/field_rules.json), where the expected results are written by hand.
+- The rows marked "My test" are mine, and the rest come from the docs pages, read on December 23, 2026.
+- It runs on sample data and never calls Stacksync, Zendesk, Salesforce or a model. It compares field names only, so it leaves out the related records and plain language rules that the gateway also handles.
+
 ## What Came Out of Real Hands-On Use
 
 While auditing Stacksync's live documentation, public OpenAPI 3.1 specs (`openapi.json` 128 ops + `openapi-genies.json` 3 ops), public Docs MCP server (`docs.stacksync.com/api/mcp`), Docs Ask API (`docs.stacksync.com/api/ask`), and all four public `stacksyncdata/*` GitHub repositories, I reproduced and verified the following concrete bugs and architectural edge cases:
@@ -25,13 +39,13 @@ While auditing Stacksync's live documentation, public OpenAPI 3.1 specs (`openap
    - 7 workflow and email-alias endpoints declare `region` as `required: false` / nullable while their own description states `"Required: without it the route answers 404"`.
    - 29 of 45 `POST` operations across both specs (27/43 in `openapi.json`, 2/2 in `openapi-genies.json`) omit `Idempotency-Key`.
    - 0 of 131 operations declare `429` / `Retry-After` or `5xx` schemas.
-   - Live `POST https://docs.stacksync.com/api/ask` returned raw `HTTP 500` with a 0-byte body (instead of the documented `503` fallback) when upstream returned `AI_APICallError: Bad Gateway` (confirmed on `docs.stacksync.com/api/mcp` and the live `Ask AI` drawer).
+   - Live `POST https://docs.stacksync.com/api/ask` returned raw `HTTP 500` with a 0-byte body (instead of the documented `503` fallback) when upstream returned `AI_APICallError: Bad Gateway` (confirmed on `docs.stacksync.com/api/mcp` and the live `Ask AI` drawer, and still failing the same way on December 23, 2026).
 
 ## What GenieRail Includes
 
 | Module | What it does |
 | --- | --- |
-| **1. Genie Guardrails & Approvals** | Audits Stacksync Genie SOPs (*Order Credit Review*, *Month-End Reconciliation*, *Escalation Triage*) for approval side-doors (`api_call`, `code_execution`, `execute_browser`, `modify_scheduled_task`), `web_search` exfiltration over sensitive data, `genies_save` silent list wipes (including Trigger deletion), raw secret leaks, and deterministic `awaiting_approval` -> `approve_once` / `reject` / immutable 409 / idempotent replay runtime gating. |
+| **1. Genie Guardrails & Approvals** | Audits three stress setups, named after Stacksync's examples but with tools on that those examples turn off, for approval side-doors (`api_call`, `code_execution`, `execute_browser`, `modify_scheduled_task`), `web_search` exfiltration over sensitive data, `genies_save` silent list wipes (including Trigger deletion), raw secret leaks, and deterministic `awaiting_approval` -> `approve_once` / `reject` / immutable 409 / idempotent replay runtime gating. |
 | **2. MCP Gateway Policy X-Ray** | Evaluates Stacksync's documented `Default Policy` + custom user/group policy composition side-by-side under **Most-Permissive-Wins** vs **Fail-Closed Deny-Overrides**, surfacing silent privilege escalations, paused-policy `Default Policy` fallback traps, connector-upgrade future-action expansion, read-scrub nullification, and free-text value leaks (`$450,000` in `deal_name`). |
 | **3. Two-Way Sync Issues & Retry Rail** | Classifies transient (`429`, `502`/`503`/`504`, `UNABLE_TO_LOCK_ROW`) vs structural (`OAuth`, `Schema Drift`, `Duplicate`, `Validation`) failures, runs destination match-key duplicate pre-checks before failed-create retries, shows failed-vs-latest source record delta diffs, enforces Stacksync's direction-specific resolution rules, flags ignored-create resurrection, and computes Delete Protection `ON DELETE CASCADE` blast radius. |
 | **4. Live Audit & Verified Patches** | Filterable linter over all 131 real Stacksync OpenAPI 3.1 operations, 6-conflict slug drift matrix, live `docs.stacksync.com/api/ask` 500-vs-503 incident card, interactive Sentry URL scrubber tester, and full unified diffs for all 3 upstream patches. |
@@ -68,7 +82,7 @@ python python/mcp_server.py
 
 ## How It Was Tested
 
-- **Python (`pytest -v`):** 75/75 passing (all 60 canonical SHA-256 eval cases, Flask REST & SQLite HTTP 409 approval immutability tests, end-to-end stdio JSON-RPC MCP subprocess tests over all 5 tools, unified diff validation across all 3 upstream patches, and PostgreSQL 16 `schema.sql` DDL checks).
-- **TypeScript (`npm test` / `vitest run`):** 17/17 passing, verifying **60/60 bit-exact SHA-256 parity** against `evals/cases.json` and `src/data/evalCases.json`, plus 22 CPython `urlsplit` URL scrubber parity vectors.
+- **Python (`pytest -v`):** 89/89 passing (14 field rule cases, all 60 canonical SHA-256 eval cases, Flask REST & SQLite HTTP 409 approval immutability tests, end-to-end stdio JSON-RPC MCP subprocess tests over all 5 tools, unified diff validation across all 3 upstream patches, and PostgreSQL 16 `schema.sql` DDL checks).
+- **TypeScript (`npm test` / `vitest run`):** 36/36 passing, with the same 14 field rule cases and checks on the documented examples, and verifying **60/60 bit-exact SHA-256 parity** against `evals/cases.json` and `src/data/evalCases.json`, plus 22 CPython `urlsplit` URL scrubber parity vectors.
 - **Upstream Patch Verification:** Applied `01-stacksync-workflows-cdk-privacy-health-isolation.patch` against `stacksync-workflows-cdk@65b6621` (48/48 upstream `pytest` passing) and `03-skills-windows-posix-path-validator.patch` against `stacksyncdata/skills@a8ee793` (`node scripts/validate-skills.mjs` passes all 40 `SKILL.md` files on Windows).
 - **Live End-to-End Browser UAT:** Verified every tab, interactive control, state transition, and zero console/page errors directly against `https://roboht.github.io/genie-rail/` in the T3 browser (screenshots archived in `docs/uat/`).
